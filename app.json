@@ -1,9 +1,10 @@
 {
   "expo": {
     "name": "OPHEG Central",
-    "slug": "opheg-central",
+    "slug": "ophegmobile",
     "version": "0.1.0",
     "orientation": "portrait",
+    "icon": "./assets/app-icon.png",
     "ios": {
       "bundleIdentifier": "org.opheg.central",
       "config": {
@@ -12,7 +13,11 @@
     },
     "android": {
       "package": "org.opheg.central",
-      "allowBackup": false
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon-foreground.png",
+        "backgroundColor": "#071F35"
+      }
     },
     "plugins": [
       [
@@ -38,6 +43,12 @@
       ],
       "./plugins/with-ios-pod-minimum.cjs",
       "./plugins/with-android-ndk.cjs"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "124d86be-8e32-408c-a5f7-5de382b604dc"
+      }
+    },
+    "owner": "emmisart"
   }
 }

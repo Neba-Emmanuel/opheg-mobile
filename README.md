@@ -16,6 +16,12 @@ Android and iOS field app using the existing OPHEG volunteer backend at `https:/
 
 The SQLite build checks SQLCipher availability and refuses plaintext fallback. Native build configuration and real-device offline checks remain required before field rollout.
 
+## Release builds
+
+EAS profiles are defined in `eas.json`. Build an installable QA release with `npx eas-cli build --profile preview --platform all`; build store-distribution binaries with `npx eas-cli build --profile production --platform all`. Production builds use EAS-managed remote version numbers; confirm the EAS project and store credentials before the first release. `EXPO_PUBLIC_API_URL` is public client configuration, not a secret; set it to the approved HTTPS production API in the EAS production environment.
+
+Do not release to field users until the production backend setup/migrations and API deployment are complete, signed-in Android and iOS acceptance passes (including offline recovery, session expiry and permission revocation), and data retention, device-loss recovery and backup restoration have been approved and tested. This repository does not certify those external rollout gates as complete; see [ALIGNMENT-AUDIT.md](ALIGNMENT-AUDIT.md).
+
 ## Connected workflows
 
 Volunteer sign-in uses a six-digit email OTP in both Central and the website. Enter your existing volunteer email, then the code from your latest email. Codes expire in 10 minutes, work once and allow five attempts. Resend is available after 60 seconds and replaces the previous code. Same-account session renewal and sign-out continue to use the shared backend. Codes stay in memory; only the resulting session is saved in SecureStore. Every active volunteer can create a project and becomes its manager. Project managers assign viewers, collectors and managers through People & Partners; they may remove assignments while the project owner retains manager access. Laboratory, finance, governance and research additionally require staff grants managed by an existing backend administrator.
