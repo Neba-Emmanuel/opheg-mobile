@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "OPHEG Central",
+    "slug": "opheg-central",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "org.opheg.central",
+      "config": {
+        "usesNonExemptEncryption": true
+      }
+    },
+    "android": {
+      "package": "org.opheg.central",
+      "allowBackup": false
+    },
+    "plugins": [
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#071F35",
+          "image": "./assets/logo.png",
+          "imageWidth": 110,
+          "resizeMode": "contain"
+        }
+      ],
+      "./plugins/with-ios-pod-minimum.cjs",
+      "./plugins/with-android-ndk.cjs"
+    ]
+  }
+}

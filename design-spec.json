@@ -1,0 +1,1042 @@
+{
+  "source": "Original OPHEG Central screen references; migrated to native components",
+  "colors": {
+    "primary": "#175CD3",
+    "secondary": "#047857",
+    "background": "#F5F7FA",
+    "surface": "#FFFFFF",
+    "text": "#172B3A",
+    "muted": "#526575",
+    "outline": "#DCE4EA"
+  },
+  "screens": [
+    {
+      "screen": "data_hub",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Data Hub"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Datasets & imports"
+        },
+        {
+          "element": "button",
+          "text": "Upload sheet"
+        },
+        {
+          "element": "button",
+          "text": "New dataset"
+        },
+        {
+          "element": "h3",
+          "text": "Import batches"
+        },
+        {
+          "element": "h4",
+          "text": "Outreach_Dec.xlsx"
+        },
+        {
+          "element": "button",
+          "text": "Resume"
+        },
+        {
+          "element": "h4",
+          "text": "Lab_Long_Nov.csv"
+        },
+        {
+          "element": "h3",
+          "text": "Datasets & forms"
+        },
+        {
+          "element": "h4",
+          "text": "Hepatitis Screening Register"
+        },
+        {
+          "element": "h4",
+          "text": "School Pre/Post Knowledge"
+        }
+      ]
+    },
+    {
+      "screen": "document_library",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Documents"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Document library"
+        },
+        {
+          "element": "button",
+          "text": "Upload"
+        },
+        {
+          "element": "label",
+          "text": "Search by document ID, title, or owner"
+        },
+        {
+          "element": "button",
+          "text": "All (38)"
+        },
+        {
+          "element": "button",
+          "text": "SOPs"
+        },
+        {
+          "element": "button",
+          "text": "Policies"
+        },
+        {
+          "element": "button",
+          "text": "Donor Packs"
+        },
+        {
+          "element": "h3",
+          "text": "HBsAg & Bio-Waste Field SOP"
+        },
+        {
+          "element": "button",
+          "text": "Open PDF"
+        },
+        {
+          "element": "h3",
+          "text": "Safeguarding & Incident Policy"
+        },
+        {
+          "element": "button",
+          "text": "Review"
+        }
+      ]
+    },
+    {
+      "screen": "finance_grants",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Finance"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Finance & grants"
+        },
+        {
+          "element": "button",
+          "text": "Expense"
+        },
+        {
+          "element": "h3",
+          "text": "2026 Budget utilisation"
+        },
+        {
+          "element": "button",
+          "text": "Approvals (3)"
+        },
+        {
+          "element": "button",
+          "text": "Grants (4)"
+        },
+        {
+          "element": "button",
+          "text": "Procurement"
+        },
+        {
+          "element": "h3",
+          "text": "HBsAg Rapid Test Kits (400x)"
+        },
+        {
+          "element": "button",
+          "text": "Return"
+        },
+        {
+          "element": "button",
+          "text": "Approve"
+        },
+        {
+          "element": "h3",
+          "text": "Field Transport & Per Diem"
+        }
+      ]
+    },
+    {
+      "screen": "form_builder",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Form builder"
+        },
+        {
+          "element": "button",
+          "text": "Preview"
+        },
+        {
+          "element": "h2",
+          "text": "Hepatitis Screening"
+        },
+        {
+          "element": "button",
+          "text": "Add field"
+        },
+        {
+          "element": "h3",
+          "text": "Participant ID"
+        },
+        {
+          "element": "h3",
+          "text": "Age at encounter"
+        },
+        {
+          "element": "button",
+          "text": "Edit rule"
+        },
+        {
+          "element": "h3",
+          "text": "Knowledge Score"
+        },
+        {
+          "element": "button",
+          "text": "Edit rule"
+        },
+        {
+          "element": "button",
+          "text": "Save draft"
+        },
+        {
+          "element": "button",
+          "text": "Publish v4"
+        }
+      ]
+    },
+    {
+      "screen": "governance_safeguarding",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Governance"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Governance & risk"
+        },
+        {
+          "element": "button",
+          "text": "Log risk"
+        },
+        {
+          "element": "button",
+          "text": "Board & Risks (5)"
+        },
+        {
+          "element": "button",
+          "text": "Compliance"
+        },
+        {
+          "element": "button",
+          "text": "Safeguarding"
+        },
+        {
+          "element": "h3",
+          "text": "Safeguarding access restricted"
+        },
+        {
+          "element": "h3",
+          "text": "Q4 Board & AGM Review"
+        },
+        {
+          "element": "h3",
+          "text": "Annual NGO Activity Filing"
+        },
+        {
+          "element": "h3",
+          "text": "Reagent Cold-Chain Excursion"
+        }
+      ]
+    },
+    {
+      "screen": "health_outreach_encounter",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Encounter"
+        },
+        {
+          "element": "h2",
+          "text": "Amina N."
+        },
+        {
+          "element": "button",
+          "text": "Registration"
+        },
+        {
+          "element": "button",
+          "text": "Vitals"
+        },
+        {
+          "element": "button",
+          "text": "Clerking"
+        },
+        {
+          "element": "button",
+          "text": "Consultation"
+        },
+        {
+          "element": "button",
+          "text": "Lab"
+        },
+        {
+          "element": "button",
+          "text": "Referral"
+        },
+        {
+          "element": "h3",
+          "text": "Vital observations"
+        },
+        {
+          "element": "label",
+          "text": "Blood pressure (mmHg, sitting)"
+        },
+        {
+          "element": "label",
+          "text": "Pulse rate (bpm)"
+        },
+        {
+          "element": "label",
+          "text": "Temperature (\u00b0C)"
+        },
+        {
+          "element": "label",
+          "text": "Weight (kg)"
+        },
+        {
+          "element": "button",
+          "text": "Add repeat observation"
+        },
+        {
+          "element": "h4",
+          "text": "HBsAg & Malaria RDT"
+        },
+        {
+          "element": "button",
+          "text": "Save draft"
+        },
+        {
+          "element": "button",
+          "text": "Next: Clerking"
+        }
+      ]
+    },
+    {
+      "screen": "home_dashboard",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Home"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Good morning, Dr. Ngwa"
+        },
+        {
+          "element": "button",
+          "text": "All programmes"
+        },
+        {
+          "element": "button",
+          "text": "This year (2026)"
+        },
+        {
+          "element": "h3",
+          "text": "Unique reach"
+        },
+        {
+          "element": "h3",
+          "text": "Active projects"
+        },
+        {
+          "element": "h3",
+          "text": "Services"
+        },
+        {
+          "element": "h3",
+          "text": "Open actions"
+        },
+        {
+          "element": "button",
+          "text": "Create"
+        },
+        {
+          "element": "button",
+          "text": "Upload sheet"
+        },
+        {
+          "element": "h3",
+          "text": "Reach over time"
+        },
+        {
+          "element": "h3",
+          "text": "Needs attention"
+        },
+        {
+          "element": "h4",
+          "text": "3 imports awaiting review"
+        },
+        {
+          "element": "h4",
+          "text": "2 overdue supervision actions"
+        },
+        {
+          "element": "h3",
+          "text": "Recent projects"
+        },
+        {
+          "element": "h4",
+          "text": "Kumba Hepatitis Screening"
+        },
+        {
+          "element": "h4",
+          "text": "School Health \u2014 Meme Division"
+        }
+      ]
+    },
+    {
+      "screen": "insights_analysis_builder",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Insights"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Analysis builder"
+        },
+        {
+          "element": "button",
+          "text": "Saved (6)"
+        },
+        {
+          "element": "label",
+          "text": "Scope All programmes Hepatitis Screening Kumba Supervision"
+        },
+        {
+          "element": "label",
+          "text": "Period This year (2026) Q4 2026 Last 30 days"
+        },
+        {
+          "element": "label",
+          "text": "Measure Unique participants (deduplicated) Services delivered HBsAg test positivity (%) Referral completion (%)"
+        },
+        {
+          "element": "label",
+          "text": "Group by Age group Community Knowledge Score"
+        },
+        {
+          "element": "label",
+          "text": "Split by Sex None Project"
+        },
+        {
+          "element": "button",
+          "text": "Add filter"
+        },
+        {
+          "element": "button",
+          "text": "Run analysis"
+        },
+        {
+          "element": "h3",
+          "text": "Results \u00b7 n = 1,240"
+        },
+        {
+          "element": "button",
+          "text": "Chart"
+        },
+        {
+          "element": "button",
+          "text": "Table"
+        },
+        {
+          "element": "button",
+          "text": "Definitions"
+        },
+        {
+          "element": "button",
+          "text": "Save report"
+        },
+        {
+          "element": "button",
+          "text": "Export CSV"
+        }
+      ]
+    },
+    {
+      "screen": "kumba_district_supervision",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Supervision"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Kumba District"
+        },
+        {
+          "element": "button",
+          "text": "New visit"
+        },
+        {
+          "element": "button",
+          "text": "Facilities (14)"
+        },
+        {
+          "element": "button",
+          "text": "Visit schedule"
+        },
+        {
+          "element": "button",
+          "text": "Actions (5)"
+        },
+        {
+          "element": "label",
+          "text": "Filter by facility or health area"
+        },
+        {
+          "element": "h3",
+          "text": "Kumba District Hospital"
+        },
+        {
+          "element": "button",
+          "text": "Start visit"
+        },
+        {
+          "element": "h3",
+          "text": "Fiango Health Centre"
+        },
+        {
+          "element": "button",
+          "text": "Resume draft"
+        },
+        {
+          "element": "h3",
+          "text": "Mbonge Road Clinic"
+        },
+        {
+          "element": "button",
+          "text": "View scorecard"
+        }
+      ]
+    },
+    {
+      "screen": "laboratory_queue",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Laboratory queue"
+        },
+        {
+          "element": "label",
+          "text": "Search specimen or participant ID"
+        },
+        {
+          "element": "button",
+          "text": "Pending (4)"
+        },
+        {
+          "element": "button",
+          "text": "Critical (1)"
+        },
+        {
+          "element": "button",
+          "text": "Verified (28)"
+        },
+        {
+          "element": "h2",
+          "text": "Fasting Glucose"
+        },
+        {
+          "element": "button",
+          "text": "Escalate"
+        },
+        {
+          "element": "h2",
+          "text": "HBsAg Rapid Test"
+        },
+        {
+          "element": "button",
+          "text": "Verify & release"
+        }
+      ]
+    },
+    {
+      "screen": "meal_indicators",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "MEAL"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Indicators & learning"
+        },
+        {
+          "element": "button",
+          "text": "Log value"
+        },
+        {
+          "element": "button",
+          "text": "Indicators (14)"
+        },
+        {
+          "element": "button",
+          "text": "Evaluations"
+        },
+        {
+          "element": "button",
+          "text": "Feedback"
+        },
+        {
+          "element": "h3",
+          "text": "Unique adults screened (HBsAg)"
+        },
+        {
+          "element": "button",
+          "text": "View evidence"
+        },
+        {
+          "element": "h3",
+          "text": "Referral completion within 14d"
+        },
+        {
+          "element": "button",
+          "text": "Log learning"
+        }
+      ]
+    },
+    {
+      "screen": "more_modules",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "More"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Modules & operations"
+        },
+        {
+          "element": "h3",
+          "text": "Clinical & District"
+        },
+        {
+          "element": "h3",
+          "text": "NGO Management"
+        },
+        {
+          "element": "h3",
+          "text": "Governance & Admin"
+        }
+      ]
+    },
+    {
+      "screen": "people_partners",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "People"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "People & partners"
+        },
+        {
+          "element": "button",
+          "text": "Add"
+        },
+        {
+          "element": "button",
+          "text": "Staff & Volunteers (24)"
+        },
+        {
+          "element": "button",
+          "text": "Partners & MoUs (6)"
+        },
+        {
+          "element": "label",
+          "text": "Search staff, volunteers, or roles"
+        },
+        {
+          "element": "h3",
+          "text": "E. Tabi"
+        },
+        {
+          "element": "h3",
+          "text": "J. Eko"
+        },
+        {
+          "element": "h3",
+          "text": "Kumba District Health Service"
+        }
+      ]
+    },
+    {
+      "screen": "project_detail",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Hepatitis Screening"
+        },
+        {
+          "element": "button",
+          "text": "Overview"
+        },
+        {
+          "element": "button",
+          "text": "Data (4)"
+        },
+        {
+          "element": "button",
+          "text": "Activities"
+        },
+        {
+          "element": "button",
+          "text": "MEAL"
+        },
+        {
+          "element": "button",
+          "text": "Documents"
+        },
+        {
+          "element": "h2",
+          "text": "Participants"
+        },
+        {
+          "element": "h2",
+          "text": "Budget used"
+        },
+        {
+          "element": "h2",
+          "text": "Project summary"
+        },
+        {
+          "element": "h2",
+          "text": "Linked datasets"
+        },
+        {
+          "element": "h3",
+          "text": "Hepatitis Screening Register"
+        }
+      ]
+    },
+    {
+      "screen": "project_wizard",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "New project"
+        },
+        {
+          "element": "h2",
+          "text": "Start from"
+        },
+        {
+          "element": "button",
+          "text": "Blank"
+        },
+        {
+          "element": "button",
+          "text": "Template"
+        },
+        {
+          "element": "button",
+          "text": "Duplicate"
+        },
+        {
+          "element": "button",
+          "text": "From import"
+        },
+        {
+          "element": "label",
+          "text": "Project code"
+        },
+        {
+          "element": "label",
+          "text": "Project name"
+        },
+        {
+          "element": "label",
+          "text": "Programme H.O.P.E. (Health Outreach) Hepatitis Screening School Health Kumba District Supervision"
+        },
+        {
+          "element": "label",
+          "text": "Geography / Health area"
+        },
+        {
+          "element": "label",
+          "text": "Target budget (XAF)"
+        },
+        {
+          "element": "button",
+          "text": "Save draft"
+        },
+        {
+          "element": "button",
+          "text": "Next: Team"
+        }
+      ]
+    },
+    {
+      "screen": "projects",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Projects"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Project registry"
+        },
+        {
+          "element": "button",
+          "text": "New project"
+        },
+        {
+          "element": "label",
+          "text": "Search by code, name, or programme"
+        },
+        {
+          "element": "button",
+          "text": "Active (8)"
+        },
+        {
+          "element": "button",
+          "text": "Planned (2)"
+        },
+        {
+          "element": "button",
+          "text": "Archived (2)"
+        },
+        {
+          "element": "h3",
+          "text": "Kumba Hepatitis Screening"
+        },
+        {
+          "element": "h3",
+          "text": "Meme School Health"
+        },
+        {
+          "element": "h3",
+          "text": "Genotype & Cervical Outreach"
+        }
+      ]
+    },
+    {
+      "screen": "research_exports",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Research"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Research & exports"
+        },
+        {
+          "element": "button",
+          "text": "Request"
+        },
+        {
+          "element": "button",
+          "text": "Approved (4)"
+        },
+        {
+          "element": "button",
+          "text": "Studies (2)"
+        },
+        {
+          "element": "button",
+          "text": "Export log"
+        },
+        {
+          "element": "h3",
+          "text": "HBsAg Screening Cohort 2026"
+        },
+        {
+          "element": "button",
+          "text": "Export CSV"
+        },
+        {
+          "element": "h3",
+          "text": "Genotype & School Health Pair"
+        }
+      ]
+    },
+    {
+      "screen": "settings_dictionaries",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Settings"
+        },
+        {
+          "element": "button",
+          "text": "DN"
+        },
+        {
+          "element": "h2",
+          "text": "Dr. Ngwa"
+        },
+        {
+          "element": "h3",
+          "text": "Regional & Offline"
+        },
+        {
+          "element": "button",
+          "text": "Sync now"
+        },
+        {
+          "element": "h3",
+          "text": "Dictionaries & Administration"
+        },
+        {
+          "element": "button",
+          "text": "Sign out of OPHEG CENTRAL"
+        }
+      ]
+    },
+    {
+      "screen": "spreadsheet_import_wizard",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "Import data"
+        },
+        {
+          "element": "h2",
+          "text": "Map your columns"
+        },
+        {
+          "element": "button",
+          "text": "All (12)"
+        },
+        {
+          "element": "button",
+          "text": "Needs review (3)"
+        },
+        {
+          "element": "button",
+          "text": "Mapped (9)"
+        },
+        {
+          "element": "h3",
+          "text": "Age"
+        },
+        {
+          "element": "label",
+          "text": "Map to canonical field Age at encounter Date of birth Ignore column"
+        },
+        {
+          "element": "h3",
+          "text": "HBsAg"
+        },
+        {
+          "element": "label",
+          "text": "Map to canonical field Lab test result (Test: HBsAg) Create custom field"
+        },
+        {
+          "element": "h3",
+          "text": "Knowledge Score"
+        },
+        {
+          "element": "button",
+          "text": "Create custom field"
+        },
+        {
+          "element": "button",
+          "text": "Ignore"
+        },
+        {
+          "element": "button",
+          "text": "Save draft"
+        },
+        {
+          "element": "button",
+          "text": "Validate"
+        }
+      ]
+    },
+    {
+      "screen": "staff_sign_in",
+      "elements": [
+        {
+          "element": "h1",
+          "text": "OPHEG CENTRAL 2.0"
+        },
+        {
+          "element": "label",
+          "text": "Staff email"
+        },
+        {
+          "element": "label",
+          "text": "Password"
+        },
+        {
+          "element": "label",
+          "text": "Keep me signed in"
+        },
+        {
+          "element": "button",
+          "text": "Sign in"
+        }
+      ]
+    }
+  ]
+}
