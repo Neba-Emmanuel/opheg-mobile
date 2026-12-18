@@ -14,11 +14,22 @@ Android and iOS field app using the existing OPHEG volunteer backend at `https:/
 4. Build with `npm run android` or `npm run ios`. Use `npm start` for the development client. Restart Metro after environment changes.
 5. `npm run web` reviews UI and signed-out connection states only; encrypted field sign-in/storage requires a native build.
 
+For removable synthetic workspace data, see the [demo seed SQL](../opheg-backend/supabase/demo-central-data.sql) and [backend setup instructions](../opheg-backend/CENTRAL-SETUP.md). Run it only against a dedicated non-production Supabase project.
+
 The SQLite build checks SQLCipher availability and refuses plaintext fallback. Native build configuration and real-device offline checks remain required before field rollout.
 
 ## Release builds
 
-EAS profiles are defined in `eas.json`. Build an installable QA release with `npx eas-cli build --profile preview --platform all`; build store-distribution binaries with `npx eas-cli build --profile production --platform all`. Production builds use EAS-managed remote version numbers; confirm the EAS project and store credentials before the first release. `EXPO_PUBLIC_API_URL` is public client configuration, not a secret; set it to the approved HTTPS production API in the EAS production environment.
+GitHub Actions runs typecheck, Expo config validation and iOS/Android bundle exports on pull requests and pushes to `main`. Pushing a `vX.Y.Z` tag starts the store-release workflow only when it matches `expo.version` in `app.json`; the workflow builds with EAS and submits Android to Google Play's internal track and iOS to App Store Connect for TestFlight. Separate version tags may run concurrently; reruns for the same tag are serialized. This does not publish a public store release. Production builds use EAS-managed remote build numbers.
+
+Before the first tagged release:
+
+1. In GitHub, create a protected environment named `store-release`, require reviewer approval, and add an `EXPO_TOKEN` secret scoped to that environment.
+2. In EAS, configure the production `EXPO_PUBLIC_API_URL` to the approved HTTPS API and configure Android and Apple submission credentials for this project. EAS credentials stay in EAS; do not commit service-account files or store credentials in the repository.
+3. Create the app records in Google Play Console and App Store Connect, and complete each store's privacy, data-safety, screenshots and export-compliance requirements. Google Play requires the first Android binary to be uploaded manually before EAS can submit later builds.
+4. Update `expo.version` in `app.json`, merge that commit to `main`, then push its matching tag (for example `git tag v1.0.0 && git push origin v1.0.0`). The workflow rejects mismatched versions and tags whose commit is not on `main`.
+
+For a local QA build, use `npx eas-cli build --profile preview --platform all`. `EXPO_PUBLIC_API_URL` is public client configuration, not a secret.
 
 Do not release to field users until the production backend setup/migrations and API deployment are complete, signed-in Android and iOS acceptance passes (including offline recovery, session expiry and permission revocation), and data retention, device-loss recovery and backup restoration have been approved and tested. This repository does not certify those external rollout gates as complete; see [ALIGNMENT-AUDIT.md](ALIGNMENT-AUDIT.md).
 

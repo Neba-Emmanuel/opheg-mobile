@@ -131,7 +131,10 @@ export function SplashView({
         </Text>
         <View style={styles.line} />
         <Text style={styles.tagline}>For The Love of Humanity</Text>
-        <Text style={styles.tagline}>We are OPHEGMITE.</Text>
+        {/* <View style={styles.line} /> */}
+        <Text style={[styles.tagline, { color: "#42D5AF", marginTop: 8 }]}>
+          We are OPHEGMITE.
+        </Text>
       </Animated.View>
       <View style={styles.footer}>
         <View style={styles.dot} />
@@ -186,7 +189,7 @@ const styles = StyleSheet.create({
     height: 2,
     width: 30,
     backgroundColor: "#42D5AF",
-    marginVertical: 25,
+    marginVertical: 15,
   },
   tagline: { color: "#B8CBD6", fontSize: 15, letterSpacing: 0.3 },
   footer: {
