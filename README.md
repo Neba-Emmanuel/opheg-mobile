@@ -20,6 +20,24 @@ The SQLite build checks SQLCipher availability and refuses plaintext fallback. N
 
 ## Release builds
 
+Run these commands from `opheg-central` after `npm install`:
+
+| Command | Result |
+| --- | --- |
+| `npm run build` | Production cloud builds for Android and iOS |
+| `npm run build:android` | Production Android App Bundle for Google Play |
+| `npm run build:ios` | Production iOS build for App Store Connect |
+| `npm run build:preview:android` | Internally distributed Android APK for device testing |
+| `npm run build:preview:ios` | Internal iOS build for provisioned devices |
+| `npm run build:preview` | Preview cloud builds for both platforms |
+| `npm run build:local:android` | Production EAS build on your local Android toolchain |
+| `npm run build:local:ios` | Production EAS build on your Mac with Xcode |
+| `npm run icons:sync` | Refresh launcher resources in existing native projects |
+
+The build scripts use the latest EAS CLI, require an Expo login and signing credentials, and do not automatically submit to stores. Local EAS builds still contact Expo for project/credential access. Forward extra flags with `--`, for example `npm run build:android -- --clear-cache`.
+
+Launcher icons come from `assets/app-icon.png` (iOS/store icon) and `assets/adaptive-icon-foreground.png` on navy `#071F35` (Android legacy, round and adaptive icons). EAS generates native icons from `app.json`, since `android/` and `ios/` are excluded from uploads. For existing native projects, `npm run android` and `npm run ios` refresh icon resources before running. The SDK 55 icon adapter updates icon resources only, preserving Gradle and Xcode project settings. After changing icons, rebuild and reinstall the native app to see the new launcher icon; a JavaScript reload does not update it.
+
 GitHub Actions runs typecheck, Expo config validation and iOS/Android bundle exports on pull requests and pushes to `main`. Pushing a `vX.Y.Z` tag starts the store-release workflow only when it matches `expo.version` in `app.json`; the workflow builds with EAS and submits Android to Google Play's internal track and iOS to App Store Connect for TestFlight. Separate version tags may run concurrently; reruns for the same tag are serialized. This does not publish a public store release. Production builds use EAS-managed remote build numbers.
 
 Before the first tagged release:
@@ -30,6 +48,10 @@ Before the first tagged release:
 4. Update `expo.version` in `app.json`, merge that commit to `main`, then push its matching tag (for example `git tag v1.0.0 && git push origin v1.0.0`). The workflow rejects mismatched versions and tags whose commit is not on `main`.
 
 For a local QA build, use `npx eas-cli build --profile preview --platform all`. `EXPO_PUBLIC_API_URL` is public client configuration, not a secret.
+
+If EAS reports `Failed to upload the project tarball` with `socket hang up`, the upload stopped before the remote build began. Retry from `opheg-central` with `npx eas-cli@latest build --profile production --platform android`, then build iOS separately with `--platform ios`. Keep the existing EAS signing credentials. If upload failures recur, try another connection (such as a phone hotspot) and check whether a proxy or VPN interrupts HTTPS uploads to `storage.googleapis.com`. Network administrators should allow HTTPS PUT uploads to that host without changing the signed request headers. See [Expo upload troubleshooting](https://docs.expo.dev/build-reference/project-upload/#troubleshooting-upload-errors) and [Expo service status](https://status.expo.dev/).
+
+The “no environment variables” notice is separate from an upload failure. The client falls back to `https://api.opheg.com/api`; configure `EXPO_PUBLIC_API_URL` in the EAS production environment if a different approved backend is required. Never put backend secrets in an `EXPO_PUBLIC_` variable.
 
 Do not release to field users until the production backend setup/migrations and API deployment are complete, signed-in Android and iOS acceptance passes (including offline recovery, session expiry and permission revocation), and data retention, device-loss recovery and backup restoration have been approved and tested. This repository does not certify those external rollout gates as complete; see [ALIGNMENT-AUDIT.md](ALIGNMENT-AUDIT.md).
 

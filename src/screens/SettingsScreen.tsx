@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import {
   BookOpen,
   Check,
@@ -14,7 +14,6 @@ import {
   RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
-  UserRound,
   Wifi,
   WifiOff,
   type LucideIcon,
@@ -210,7 +209,12 @@ export function SettingsView({
       <View style={styles.profile}>
         <View style={styles.profileTop}>
           <View style={styles.avatar}>
-            <UserRound size={26} color="white" />
+            <Image
+              source={require("../../assets/app-icon.png")}
+              accessibilityLabel="OPHEG Central logo"
+              resizeMode="contain"
+              style={{ width: 54, height: 54 }}
+            />
           </View>
           <View style={{ flex: 1, gap: 6 }}>
             <Text style={styles.eyebrow}>YOUR FIELD WORKSPACE</Text>
@@ -678,7 +682,8 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: 19,
-    backgroundColor: "#285487",
+    backgroundColor: "#071F35",
+    overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
