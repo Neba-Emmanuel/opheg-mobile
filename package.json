@@ -23,7 +23,8 @@
     "test:build-config": "node --test tests/ios-export-compliance.test.cjs",
     "web": "expo start --web",
     "bundle:mobile": "expo export --platform ios --platform android",
-    "test:i18n": "node --test tests/i18n.test.cjs"
+    "test:i18n": "node --test tests/i18n.test.cjs",
+    "test:lockfile": "node --test tests/package-lock.test.cjs"
   },
   "dependencies": {
     "@react-native-community/netinfo": "12.0.1",
