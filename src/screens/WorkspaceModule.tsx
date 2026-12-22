@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { ProjectSelect } from "../ProjectSelect";
 import { EmptyState, Eyebrow } from "../WorkspaceDesign";
 import { upsertVersion } from "../recordVersion";
@@ -21,11 +22,13 @@ import {
   s,
 } from "../ui";
 export function ProjectPicker() {
+  const { t } = useI18n();
+
   const w = useWorkspace();
   if (!w.projects.length) return null;
   return (
     <View style={{ gap: 8 }}>
-      <Text style={s.caption}>CURRENT PROJECT</Text>
+      <Text style={s.caption}>{t("CURRENT PROJECT")}</Text>
       <ProjectSelect
         projects={w.projects}
         value={w.selected?.id}
@@ -35,6 +38,8 @@ export function ProjectPicker() {
   );
 }
 export function WorkspaceGate() {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   // The shell owns workspace errors so a gated screen doesn't repeat them.
@@ -43,22 +48,22 @@ export function WorkspaceGate() {
     <Card>
       <Title>
         {!c.session
-          ? "Sign in to open your workspace"
+          ? t("Sign in to open your workspace")
           : w.loading
-            ? "Loading your workspace…"
+            ? t("Loading your workspace…")
             : w.error
-              ? "Workspace unavailable"
-              : "No projects yet"}
+              ? t("Workspace unavailable")
+              : t("No projects yet")}
       </Title>
       <Body>
         {!c.session
-          ? "Use your volunteer account on the Android or iOS app."
-          : w.error ||
-            "Create a project or ask a project manager to assign you."}
+          ? t("Use your volunteer account on the Android or iOS app.")
+          : (w.error && t(w.error)) ||
+            t("Create a project or ask a project manager to assign you.")}
       </Body>
       {c.session && (
         <Action
-          label="Refresh workspace"
+          label={t("Refresh workspace")}
           disabled={w.loading}
           secondary
           onPress={() => void w.refresh()}
@@ -68,6 +73,8 @@ export function WorkspaceGate() {
   );
 }
 export function WorkspaceStatusNotice() {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   if (!c.session || !w.error) return null;
@@ -75,14 +82,14 @@ export function WorkspaceStatusNotice() {
     <Card>
       <Title>
         {w.loading
-          ? "Checking your workspace…"
+          ? t("Checking your workspace…")
           : w.projects.length
-            ? "Workspace update unavailable"
-            : "Workspace unavailable"}
+            ? t("Workspace update unavailable")
+            : t("Workspace unavailable")}
       </Title>
-      <Body>{w.error}</Body>
+      <Body>{t(w.error)}</Body>
       <Action
-        label={w.loading ? "Checking…" : "Refresh workspace"}
+        label={w.loading ? t("Checking…") : t("Refresh workspace")}
         secondary
         disabled={w.loading || !c.online}
         onPress={() => void w.refresh()}
@@ -91,6 +98,8 @@ export function WorkspaceStatusNotice() {
   );
 }
 export function ModuleScreen({ kind }: { kind: Kind }) {
+  const { t, intlLocale } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace(),
     definition = definitions[kind];
@@ -215,19 +224,19 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
   if (!c.session || !w.selected)
     return (
       <>
-        <Heading title={definition.title} />
+        <Heading title={t(definition.title)} />
         <WorkspaceGate />
       </>
     );
   return (
     <>
-      <Eyebrow>PROJECT WORKSPACE</Eyebrow>
+      <Eyebrow>{t("PROJECT WORKSPACE")}</Eyebrow>
       <Heading
-        title={definition.title}
-        subtitle={definition.description}
+        title={t(definition.title)}
+        subtitle={t(definition.description)}
         action={
           <Action
-            label="＋ New"
+            label={t("＋ New")}
             small
             disabled={!writePermission || !c.online || w.saving || !!w.pending}
             onPress={() => edit("new")}
@@ -237,19 +246,20 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
       <ProjectPicker />
       {!readPermission ? (
         <Card>
-          <Title>Permission required</Title>
+          <Title>{t("Permission required")}</Title>
           <Body>
-            This module needs a separate staff grant as well as assignment to
-            this project.
+            {t(
+              "This module needs a separate staff grant as well as assignment to this project.",
+            )}
           </Body>
         </Card>
       ) : (
         <>
           <SearchBar
-            label="Search loaded records"
+            label={t("Search loaded records")}
             value={query}
             onChangeText={setQuery}
-            placeholder="Title or reference"
+            placeholder={t("Title or reference")}
           />
           <Chips
             items={[
@@ -263,26 +273,29 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
             ]}
             value={filter}
             onChange={setFilter}
+            getLabel={t}
           />
           {!!error && (
             <Card>
-              <Body>{error}</Body>
+              <Body>{t(error)}</Body>
               <Action
-                label="Retry loading"
+                label={t("Retry loading")}
                 secondary
                 disabled={loading || !c.online}
                 onPress={() => void load()}
               />
             </Card>
           )}
-          {loading && <Body>Loading records…</Body>}
+          {loading && <Body>{t("Loading records…")}</Body>}
           {!loading && !items.length && !error && (
             <EmptyState
-              title="A fresh page for your project"
+              title={t("A fresh page for your project")}
               body={
                 writePermission
-                  ? "Your team's records will come together here. Use New to add the first one."
-                  : "Your project team hasn't added any records here yet."
+                  ? t(
+                      "Your team's records will come together here. Use New to add the first one.",
+                    )
+                  : t("Your project team hasn't added any records here yet.")
               }
             />
           )}
@@ -301,7 +314,7 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                   title={record.title}
                   action={
                     <Badge
-                      label={record.status}
+                      label={t(record.status)}
                       tone={
                         ["approved", "verified", "closed"].includes(
                           record.status,
@@ -315,14 +328,15 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                   }
                 />
                 <Text style={s.caption}>
-                  Version {record.version} · Updated{" "}
-                  {new Date(record.updated_at).toLocaleString()}
+                  {t("Version") + " "}
+                  {record.version} {" " + t("· Updated")}{" "}
+                  {new Date(record.updated_at).toLocaleString(intlLocale)}
                 </Text>
                 {definition.fields
                   .filter((f) => record.data[f.key])
                   .map((field) => (
                     <View key={field.key}>
-                      <Text style={s.label}>{field.label}</Text>
+                      <Text style={s.label}>{t(field.label)}</Text>
                       <Body>{record.data[field.key]}</Body>
                     </View>
                   ))}
@@ -331,7 +345,7 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                     <View style={s.two}>
                       <View style={{ flex: 1 }}>
                         <Action
-                          label="Edit"
+                          label={t("Edit")}
                           secondary
                           disabled={w.saving || !!w.pending || !c.online}
                           onPress={() => edit(record)}
@@ -339,7 +353,7 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                       </View>
                       <View style={{ flex: 1 }}>
                         <Action
-                          label="Submit for review"
+                          label={t("Submit for review")}
                           disabled={w.saving || !!w.pending || !c.online}
                           onPress={() =>
                             void c.action(() => action(record, "submit"))
@@ -352,7 +366,7 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                   <View style={s.two}>
                     <View style={{ flex: 1 }}>
                       <Action
-                        label="Return"
+                        label={t("Return")}
                         secondary
                         disabled={w.saving || !!w.pending || !c.online}
                         onPress={() =>
@@ -363,7 +377,9 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                     <View style={{ flex: 1 }}>
                       <Action
                         label={
-                          kind === "lab" ? "Verify result" : "Approve record"
+                          kind === "lab"
+                            ? t("Verify result")
+                            : t("Approve record")
                         }
                         disabled={w.saving || !!w.pending || !c.online}
                         onPress={() =>
@@ -383,7 +399,7 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
                     record.status,
                   ) && (
                     <Action
-                      label="Close record"
+                      label={t("Close record")}
                       secondary
                       disabled={w.saving || !!w.pending || !c.online}
                       onPress={() =>
@@ -395,7 +411,7 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
             ))}
           {cursor && (
             <Action
-              label="Load more records"
+              label={t("Load more records")}
               secondary
               disabled={loading || !c.online}
               onPress={() => void load(true)}
@@ -405,9 +421,11 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
       )}
       {editing && (
         <Card>
-          <Heading title={editing === "new" ? "New record" : "Edit draft"} />
+          <Heading
+            title={editing === "new" ? t("New record") : t("Edit draft")}
+          />
           <Field
-            label="Title"
+            label={t("Title")}
             value={title}
             onChangeText={setTitle}
             maxLength={200}
@@ -415,35 +433,41 @@ export function ModuleScreen({ kind }: { kind: Kind }) {
           {definition.fields.map((field) => (
             <Field
               key={field.key}
-              label={field.label}
+              label={t(field.label)}
               value={data[field.key] || ""}
               multiline={field.multiline}
               keyboardType={field.numeric ? "decimal-pad" : "default"}
               maxLength={
                 kind === "import" && field.key === "csv" ? 80000 : 4000
               }
-              onChangeText={(value) => setData({ ...data, [field.key]: value })}
+              onChangeText={(value) =>
+                setData({
+                  ...data,
+                  [field.key]: field.numeric ? value.replace(",", ".") : value,
+                })
+              }
             />
           ))}
           <Action
-            label={w.saving ? "Saving…" : "Save record"}
+            label={w.saving ? t("Saving…") : t("Save record")}
             disabled={w.saving || !!w.pending || !c.online}
             onPress={() => void c.action(save)}
           />
           <Action
-            label="Close editor"
+            label={t("Close editor")}
             secondary
             disabled={w.saving}
             onPress={() => setEditing(null)}
           />
           <Body>
-            After a conflict, close this editor and refresh to review the latest
-            record. Your changes are not merged automatically.
+            {t(
+              "After a conflict, close this editor and refresh to review the latest record. Your changes are not merged automatically.",
+            )}
           </Body>
         </Card>
       )}
       <Action
-        label="Refresh records"
+        label={t("Refresh records")}
         secondary
         disabled={loading || !c.online || !readPermission}
         onPress={() => void load()}

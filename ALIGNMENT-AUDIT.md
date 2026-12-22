@@ -83,3 +83,7 @@ Validation for this milestone: **104 tests passed**, both TypeScript projects pa
 - Linked this assessment from the README and screen inventory so screen completion cannot be mistaken for full platform completion.
 
 The initial review changed copy only. The subsequent milestone above adds the custom-schema and normalized collection implementation. Spreadsheet ingestion, the remaining schema features, clinical workflows and programme analytics remain open.
+
+## Language support — 20 December 2026
+
+English and French are available throughout the app interface, including all seven standard encounter stages. Language selection appears in onboarding, sign-in and Settings, persists on the device and works offline. Changing it preserves in-progress input. Authored project/form content and collected data retain their original language, and backend status/role codes remain unchanged. Email templates and unrecognized server messages retain their source language. Regional reporting remains Africa/Douala and XAF.

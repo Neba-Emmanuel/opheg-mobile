@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { FeatureCard, Eyebrow } from "../WorkspaceDesign";
 import React, { useEffect, useState } from "react";
 import { Switch, Text, View } from "react-native";
@@ -41,6 +42,8 @@ export function FormsScreen() {
   );
 }
 function FormsWorkspace() {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace(),
     project = w.selected!;
@@ -132,26 +135,30 @@ function FormsWorkspace() {
   ];
   return (
     <>
-      <Eyebrow>TOOLS FOR THE WAY YOU WORK</Eyebrow>
+      <Eyebrow>{t("TOOLS FOR THE WAY YOU WORK")}</Eyebrow>
       <FeatureCard
-        eyebrow="DESIGNED BY YOUR TEAM"
-        title="Define once.\nCollect anywhere."
-        description="Thoughtful forms for real conversations. Published versions travel with you, even offline."
+        eyebrow={t("DESIGNED BY YOUR TEAM")}
+        title={t("Define once.\\nCollect anywhere.")}
+        description={t(
+          "Thoughtful forms for real conversations. Published versions travel with you, even offline.",
+        )}
         icon="▤"
       />
       <Heading
-        title="Collection forms"
-        subtitle="Published versions stay fixed. Download forms before travelling offline."
+        title={t("Collection forms")}
+        subtitle={t(
+          "Published versions stay fixed. Download forms before travelling offline.",
+        )}
       />
       <ProjectPicker />
       {!!error && (
         <Card>
-          <Body>{error}</Body>
+          <Body>{t(error)}</Body>
         </Card>
       )}
-      {loading && <Body>Loading published forms…</Body>}
+      {loading && <Body>{t("Loading published forms…")}</Body>}
       <Action
-        label="Refresh forms"
+        label={t("Refresh forms")}
         secondary
         disabled={loading || !c.online}
         onPress={() => void load()}
@@ -160,8 +167,8 @@ function FormsWorkspace() {
         <Action
           label={
             project.role === "manager"
-              ? "Review uploaded collections"
-              : "View my uploaded collections"
+              ? t("Review uploaded collections")
+              : t("View my uploaded collections")
           }
           secondary
           disabled={!c.online}
@@ -170,17 +177,18 @@ function FormsWorkspace() {
       )}
       {project.role === "manager" && (
         <Action
-          label="＋ Build a collection form"
+          label={t("＋ Build a collection form")}
           disabled={!c.online || loading || !!error || !!w.pending}
           onPress={() => setEditing("new")}
         />
       )}
       {!loading && !forms.length && (
         <Card>
-          <Title>No published forms</Title>
+          <Title>{t("No published forms")}</Title>
           <Body>
-            A project manager can define fields and publish the first version
-            here.
+            {t(
+              "A project manager can define fields and publish the first version here.",
+            )}
           </Body>
         </Card>
       )}
@@ -189,23 +197,24 @@ function FormsWorkspace() {
           <Heading
             compact
             title={form.title}
-            action={<Badge label={`Version ${form.version}`} />}
+            action={<Badge label={t("Version {v0}", { v0: form.version })} />}
           />
           <Body>
-            {form.fields.length} fields · {form.form_key}
+            {form.fields.length} {" " + t("fields ·") + " "}
+            {form.form_key}
           </Body>
           <Body>
-            {forms.filter((f) => f.form_key === form.form_key).length} published
-            versions retained
+            {forms.filter((f) => f.form_key === form.form_key).length}{" "}
+            {" " + t("published versions retained")}
           </Body>
           <Action
-            label="Collect with this form"
+            label={t("Collect with this form")}
             disabled={!["manager", "collector"].includes(project.role)}
             onPress={() => setSelected(form)}
           />
           {project.role === "manager" && (
             <Action
-              label="Create next version"
+              label={t("Create next version")}
               secondary
               disabled={!c.online || loading || !!error || !!w.pending}
               onPress={() => setEditing(form)}
@@ -215,14 +224,16 @@ function FormsWorkspace() {
       ))}
       {forms.length > latest.length && (
         <Card>
-          <Title>Earlier versions</Title>
+          <Title>{t("Earlier versions")}</Title>
           {forms
             .filter((f) => !latest.some((x) => x.id === f.id))
             .map((form) => (
               <Row
                 key={form.id}
                 title={form.title}
-                subtitle={`Version ${form.version} · continue an earlier saved draft`}
+                subtitle={t("Version {v0} · continue an earlier saved draft", {
+                  v0: form.version,
+                })}
                 onPress={() => setSelected(form)}
               />
             ))}
@@ -231,8 +242,8 @@ function FormsWorkspace() {
       <Action
         label={
           legacy
-            ? "Hide specification notes"
-            : "Open earlier specification notes"
+            ? t("Hide specification notes")
+            : t("Open earlier specification notes")
         }
         secondary
         onPress={() => setLegacy(!legacy)}
@@ -251,6 +262,8 @@ type SubmittedCollection = {
   visit: { participant: { code: string } };
 };
 function SubmissionReviews({ onBack }: { onBack: () => void }) {
+  const { t, intlLocale } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [rows, setRows] = useState<SubmittedCollection[]>([]),
@@ -315,37 +328,40 @@ function SubmissionReviews({ onBack }: { onBack: () => void }) {
   return (
     <>
       <Heading
-        title="Uploaded collections"
+        title={t("Uploaded collections")}
         subtitle={
           w.selected?.role === "manager"
-            ? "Project collection review. Approval here is not clinical result verification or research permission."
-            : "Your uploaded collections and review states."
+            ? t(
+                "Project collection review. Approval here is not clinical result verification or research permission.",
+              )
+            : t("Your uploaded collections and review states.")
         }
       />
-      <Action label="Back to forms" secondary onPress={onBack} />
+      <Action label={t("Back to forms")} secondary onPress={onBack} />
       <Action
-        label="Refresh collections"
+        label={t("Refresh collections")}
         secondary
         disabled={loading || !c.online || w.saving}
         onPress={() => void load()}
       />
-      {!!error && <Body>{error}</Body>}
-      {loading && <Body>Loading collections…</Body>}
+      {!!error && <Body>{t(error)}</Body>}
+      {loading && <Body>{t("Loading collections…")}</Body>}
       {!loading && !rows.length && !error && (
         <Body>
-          No uploaded collections yet. Saved device records appear here after
-          upload.
+          {t(
+            "No uploaded collections yet. Saved device records appear here after upload.",
+          )}
         </Body>
       )}
       {rows.map((row) => (
         <Card key={row.id}>
           <Heading
             title={row.visit.participant.code}
-            action={<Badge label={row.status} />}
+            action={<Badge label={t(row.status)} />}
           />
           <Body>
-            {row.form.title} · received{" "}
-            {new Date(row.created_at).toLocaleString()}
+            {row.form.title} {" " + t("· received")}{" "}
+            {new Date(row.created_at).toLocaleString(intlLocale)}
           </Body>
           {row.form.fields.map((field) => (
             <Body key={field.key}>
@@ -353,18 +369,18 @@ function SubmissionReviews({ onBack }: { onBack: () => void }) {
               {field.unit ? ` (${field.unit})` : ""}:{" "}
               {row.answers[field.key] === null ||
               row.answers[field.key] === undefined
-                ? "Not recorded"
+                ? t("Not recorded")
                 : typeof row.answers[field.key] === "boolean"
                   ? row.answers[field.key]
-                    ? "Yes"
-                    : "No"
+                    ? t("Yes")
+                    : t("No")
                   : String(row.answers[field.key])}
             </Body>
           ))}
           {row.status === "pending" && w.selected?.role === "manager" && (
             <>
               <Field
-                label="Review reason"
+                label={t("Review reason")}
                 value={reasons[row.id] || ""}
                 onChangeText={(v) =>
                   setReasons((old) => ({ ...old, [row.id]: v }))
@@ -373,14 +389,14 @@ function SubmissionReviews({ onBack }: { onBack: () => void }) {
                 maxLength={1000}
               />
               <Action
-                label="Approve collection"
+                label={t("Approve collection")}
                 disabled={
                   w.saving || c.busy || !!w.pending || loading || !c.online
                 }
                 onPress={() => void c.action(() => review(row, "approved"))}
               />
               <Action
-                label="Return for follow-up"
+                label={t("Return for follow-up")}
                 secondary
                 disabled={
                   w.saving || c.busy || !!w.pending || loading || !c.online
@@ -393,7 +409,7 @@ function SubmissionReviews({ onBack }: { onBack: () => void }) {
       ))}
       {cursor && (
         <Action
-          label="Load more collections"
+          label={t("Load more collections")}
           secondary
           disabled={loading || w.saving || !c.online}
           onPress={() => void load(true)}
@@ -411,6 +427,8 @@ function FormEditor({
   onBack: () => void;
   onPublished: () => Promise<void>;
 }) {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [title, setTitle] = useState(previous?.title || ""),
@@ -434,8 +452,8 @@ function FormEditor({
       ...(type === "number"
         ? {
             unit,
-            ...(min.trim() ? { min: Number(min) } : {}),
-            ...(max.trim() ? { max: Number(max) } : {}),
+            ...(min.trim() ? { min: Number(min.replace(",", ".")) } : {}),
+            ...(max.trim() ? { max: Number(max.replace(",", ".")) } : {}),
           }
         : {}),
       ...(type === "choice"
@@ -484,26 +502,28 @@ function FormEditor({
       <Heading
         title={
           previous
-            ? `Publish version ${previous.version + 1}`
-            : "Build a collection form"
+            ? t("Publish version {v0}", { v0: previous.version + 1 })
+            : t("Build a collection form")
         }
-        subtitle="Use anonymous codes. Clinical verification and research consent have separate workflows."
+        subtitle={t(
+          "Use anonymous codes. Clinical verification and research consent have separate workflows.",
+        )}
       />
       <Action
-        label="Back to forms"
+        label={t("Back to forms")}
         secondary
         disabled={w.saving}
         onPress={onBack}
       />
       <Card>
         <Field
-          label="Form title"
+          label={t("Form title")}
           value={title}
           onChangeText={setTitle}
           maxLength={200}
         />
         <Field
-          label="Stable form key (e.g. community_survey)"
+          label={t("Stable form key (e.g. community_survey)")}
           value={key}
           onChangeText={setKey}
           editable={!previous}
@@ -511,7 +531,7 @@ function FormEditor({
           maxLength={50}
         />
         <Field
-          label="Collection consent statement read to the participant"
+          label={t("Collection consent statement read to the participant")}
           value={consent}
           onChangeText={setConsent}
           multiline
@@ -519,18 +539,18 @@ function FormEditor({
         />
       </Card>
       <Card>
-        <Title>Fields in this version</Title>
-        {fields.length === 0 && <Body>Add at least one field.</Body>}
+        <Title>{t("Fields in this version")}</Title>
+        {fields.length === 0 && <Body>{t("Add at least one field.")}</Body>}
         {fields.map((f, i) => (
           <View key={f.key} style={{ gap: 6 }}>
             <Body>
-              {i + 1}. {f.label} · {f.type}
-              {f.required ? " · required" : " · optional"}
+              {i + 1}. {f.label} · {t(f.type)}
+              {f.required ? t(" · required") : t(" · optional")}
               {f.unit ? ` · ${f.unit}` : ""}
             </Body>
             <Action
               small
-              label={`Remove ${f.label}`}
+              label={t("Remove {v0}", { v0: f.label })}
               secondary
               onPress={() =>
                 setFields(fields.filter((_, index) => index !== i))
@@ -540,16 +560,16 @@ function FormEditor({
         ))}
       </Card>
       <Card>
-        <Title>Add a field</Title>
+        <Title>{t("Add a field")}</Title>
         <Field
-          label="Field key (e.g. household_size)"
+          label={t("Field key (e.g. household_size)")}
           value={fieldKey}
           onChangeText={setFieldKey}
           autoCapitalize="none"
           maxLength={50}
         />
         <Field
-          label="Field label"
+          label={t("Field label")}
           value={label}
           onChangeText={setLabel}
           maxLength={120}
@@ -558,27 +578,28 @@ function FormEditor({
           items={["text", "number", "date", "boolean", "choice"]}
           value={type}
           onChange={(v) => setType(v as FormField["type"])}
+          getLabel={t}
         />
         <View style={s.two}>
-          <Text style={s.label}>Required answer</Text>
+          <Text style={s.label}>{t("Required answer")}</Text>
           <Switch value={required} onValueChange={setRequired} />
         </View>
         {type === "number" && (
           <>
             <Field
-              label="Unit (optional)"
+              label={t("Unit (optional)")}
               value={unit}
               onChangeText={setUnit}
               maxLength={40}
             />
             <Field
-              label="Minimum (optional)"
+              label={t("Minimum (optional)")}
               value={min}
               onChangeText={setMin}
               keyboardType="numbers-and-punctuation"
             />
             <Field
-              label="Maximum (optional)"
+              label={t("Maximum (optional)")}
               value={max}
               onChangeText={setMax}
               keyboardType="numbers-and-punctuation"
@@ -587,24 +608,25 @@ function FormEditor({
         )}
         {type === "choice" && (
           <Field
-            label="Choices (one per line, at least two)"
+            label={t("Choices (one per line, at least two)")}
             value={options}
             onChangeText={setOptions}
             multiline
           />
         )}
         <Action
-          label="Add field"
+          label={t("Add field")}
           secondary
           onPress={() => void c.action(async () => addField())}
         />
       </Card>
       <Body>
-        Publication fixes these fields, units and consent statement for this
-        version. Publish another version to change them.
+        {t(
+          "Publication fixes these fields, units and consent statement for this version. Publish another version to change them.",
+        )}
       </Body>
       <Action
-        label={w.saving ? "Publishing…" : "Publish collection form"}
+        label={w.saving ? t("Publishing…") : t("Publish collection form")}
         disabled={w.saving || c.busy || !c.online || !!w.pending}
         onPress={() => void c.action(publish)}
       />
@@ -618,6 +640,8 @@ function CollectForm({
   form: PublishedForm;
   onBack: () => void;
 }) {
+  const { t } = useI18n();
+
   const c = useCentral();
   const [code, setCode] = useState(""),
     [values, setValues] = useState<Record<string, string>>({}),
@@ -709,18 +733,24 @@ function CollectForm({
   if (!ready)
     return (
       <>
-        <Heading title={form.title} subtitle={`Version ${form.version}`} />
-        <Body>{draftError || "Opening the saved draft…"}</Body>
-        <Action label="Back to forms" secondary onPress={onBack} />
+        <Heading
+          title={form.title}
+          subtitle={t("Version {v0}", { v0: form.version })}
+        />
+        <Body>{draftError || t("Opening the saved draft…")}</Body>
+        <Action label={t("Back to forms")} secondary onPress={onBack} />
       </>
     );
   return (
     <>
       <Heading
         title={form.title}
-        subtitle={`Version ${form.version} · ${c.online ? "Online" : "Offline collection"}`}
+        subtitle={t("Version {v0} · {v1}", {
+          v0: form.version,
+          v1: c.online ? t("Online") : t("Offline collection"),
+        })}
       />
-      <Action label="Back to forms" secondary onPress={onBack} />
+      <Action label={t("Back to forms")} secondary onPress={onBack} />
       {!!draftError && (
         <Card>
           <Body>{draftError}</Body>
@@ -728,7 +758,7 @@ function CollectForm({
       )}
       <Card>
         <Field
-          label="Anonymous participant code"
+          label={t("Anonymous participant code")}
           value={code}
           editable={!visitStarted && ready && !c.busy}
           onChangeText={(v) => {
@@ -740,17 +770,17 @@ function CollectForm({
         />
         {visitStarted && (
           <Body>
-            Adding another service to the current participant's visit.
+            {t("Adding another service to the current participant's visit.")}
           </Body>
         )}
         <Body>
-          Reuse a code only for the same participant in this project. Codes are
-          case sensitive; names and demographics are never used to merge
-          records.
+          {t(
+            "Reuse a code only for the same participant in this project. Codes are case sensitive; names and demographics are never used to merge records.",
+          )}
         </Body>
         <View style={s.two}>
           <Text style={[s.label, { flex: 1 }]}>
-            I checked this participant's code
+            {t("I checked this participant's code")}
           </Text>
           <Switch
             disabled={c.busy}
@@ -761,7 +791,7 @@ function CollectForm({
         <Body>{form.consent_text}</Body>
         <View style={s.two}>
           <Text style={[s.label, { flex: 1 }]}>
-            Participant agreed to this collection
+            {t("Participant agreed to this collection")}
           </Text>
           <Switch
             disabled={c.busy}
@@ -770,8 +800,9 @@ function CollectForm({
           />
         </View>
         <Body>
-          This records collection consent only. It does not authorize research
-          use.
+          {t(
+            "This records collection consent only. It does not authorize research use.",
+          )}
         </Body>
       </Card>
       <Card>
@@ -781,9 +812,10 @@ function CollectForm({
               <>
                 <Text style={s.label}>
                   {field.label}
-                  {field.required ? " *" : " (optional)"}
+                  {field.required ? " *" : t(" (optional)")}
                 </Text>
                 <Chips
+                  getLabel={field.type === "boolean" ? t : undefined}
                   items={
                     field.type === "boolean" ? ["Yes", "No"] : field.options!
                   }
@@ -812,7 +844,7 @@ function CollectForm({
                 <Action
                   small
                   secondary
-                  label={`Clear ${field.label}`}
+                  label={t("Clear {v0}", { v0: field.label })}
                   disabled={c.busy}
                   onPress={() =>
                     setValues((old) => ({ ...old, [field.key]: "" }))
@@ -821,18 +853,24 @@ function CollectForm({
               </>
             ) : (
               <Field
-                label={`${field.label}${field.unit ? ` (${field.unit})` : ""}${field.required ? " *" : " (optional)"}`}
+                label={`${field.label}${field.unit ? ` (${field.unit})` : ""}${field.required ? " *" : t(" (optional)")}`}
                 value={values[field.key] || ""}
                 editable={!c.busy}
                 onChangeText={(v) =>
-                  setValues((old) => ({ ...old, [field.key]: v }))
+                  setValues((old) => ({
+                    ...old,
+                    [field.key]:
+                      field.type === "number" ? v.replace(",", ".") : v,
+                  }))
                 }
                 keyboardType={
                   field.type === "number"
                     ? "numbers-and-punctuation"
                     : "default"
                 }
-                placeholder={field.type === "date" ? "YYYY-MM-DD" : undefined}
+                placeholder={
+                  field.type === "date" ? t("YYYY-MM-DD") : undefined
+                }
                 maxLength={4000}
               />
             )}
@@ -840,25 +878,26 @@ function CollectForm({
         ))}
       </Card>
       <Action
-        label="Save draft on device"
+        label={t("Save draft on device")}
         secondary
         disabled={!ready || c.busy}
         onPress={() => void c.action(saveDraft)}
       />
       <Action
-        label="Complete and start another visit"
+        label={t("Complete and start another visit")}
         disabled={!ready || c.busy}
         onPress={() => void c.action(() => complete())}
       />
       <Action
-        label="Complete and add service to this visit"
+        label={t("Complete and add service to this visit")}
         secondary
         disabled={!ready || c.busy}
         onPress={() => void c.action(() => complete(true))}
       />
       <Body>
-        Save a draft before leaving this screen. Completed forms remain
-        encrypted in the upload queue until acknowledged by the server.
+        {t(
+          "Save a draft before leaving this screen. Completed forms remain encrypted in the upload queue until acknowledged by the server.",
+        )}
       </Body>
     </>
   );

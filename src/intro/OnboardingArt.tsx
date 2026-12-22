@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import React, { useEffect, useRef } from "react";
 import {
   Animated,
@@ -32,6 +33,8 @@ export function OnboardingArt({
   size: number;
   reducedMotion: boolean;
 }) {
+  const { t } = useI18n();
+
   const drift = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (reducedMotion) {
@@ -100,7 +103,9 @@ export function OnboardingArt({
               <View style={styles.notch} />
               <View style={styles.phoneHeader}>
                 <HeartPulse size={16} color="white" />
-                <Text style={styles.phoneHeaderText}>Field encounter</Text>
+                <Text style={styles.phoneHeaderText}>
+                  {t("Field encounter")}
+                </Text>
               </View>
               <View style={styles.phoneBody}>
                 <View style={styles.avatar}>
@@ -114,17 +119,23 @@ export function OnboardingArt({
                     P
                   </Text>
                 </View>
-                <Text style={styles.recordTitle}>A new connection.</Text>
-                <Text style={styles.smallText}>One community at a time.</Text>
+                <Text style={styles.recordTitle}>{t("A new connection.")}</Text>
+                <Text style={styles.smallText}>
+                  {t("One community at a time.")}
+                </Text>
                 <View style={styles.divider} />
                 <View style={styles.formLine} />
                 <View style={[styles.formLine, { width: "65%" }]} />
                 <View style={styles.vitals}>
                   <HeartPulse color="#047857" size={18} />
-                  <Text style={styles.vitalsText}>Health & outreach</Text>
+                  <Text style={styles.vitalsText}>
+                    {t("Health & outreach")}
+                  </Text>
                 </View>
                 <View style={styles.phoneButton}>
-                  <Text style={styles.phoneButtonText}>Start encounter</Text>
+                  <Text style={styles.phoneButtonText}>
+                    {t("Start encounter")}
+                  </Text>
                   <ArrowUpRight size={14} color="white" />
                 </View>
               </View>
@@ -139,8 +150,12 @@ export function OnboardingArt({
                 <MapPin size={18} color="#047857" />
               </View>
               <View>
-                <Text style={styles.floatTitle}>Closer to community</Text>
-                <Text style={styles.smallText}>Where your work matters</Text>
+                <Text style={styles.floatTitle}>
+                  {t("Closer to community")}
+                </Text>
+                <Text style={styles.smallText}>
+                  {t("Where your work matters")}
+                </Text>
               </View>
             </View>
             <Animated.View
@@ -163,23 +178,25 @@ export function OnboardingArt({
               <View style={styles.notch} />
               <View style={styles.phoneHeader}>
                 <LockKeyhole size={16} color="white" />
-                <Text style={styles.phoneHeaderText}>Your field workspace</Text>
+                <Text style={styles.phoneHeaderText}>
+                  {t("Your field workspace")}
+                </Text>
               </View>
               <View style={styles.phoneBody}>
                 <View style={[styles.secureSeal]}>
                   <ShieldCheck size={36} color="#047857" strokeWidth={1.5} />
                 </View>
                 <Text style={[styles.recordTitle, { textAlign: "center" }]}>
-                  Saved. Right here.
+                  {t("Saved. Right here.")}
                 </Text>
                 <Text style={[styles.smallText, { textAlign: "center" }]}>
-                  On your device
+                  {t("On your device")}
                 </Text>
                 <View style={styles.divider} />
                 {["Encounter notes", "Vital observations"].map((label) => (
                   <View style={styles.savedRow} key={label}>
                     <FileCheck2 size={15} color="#047857" />
-                    <Text style={styles.smallText}>{label}</Text>
+                    <Text style={styles.smallText}>{t(label)}</Text>
                     <Check size={13} color="#047857" />
                   </View>
                 ))}
@@ -187,7 +204,9 @@ export function OnboardingArt({
             </View>
             <View style={[styles.floating, { right: 1, top: 52 }]}>
               <WifiOff size={17} color="#526575" />
-              <Text style={styles.floatTitle}>No signal? Keep going.</Text>
+              <Text style={styles.floatTitle}>
+                {t("No signal? Keep going.")}
+              </Text>
             </View>
             <Animated.View
               style={[
@@ -203,8 +222,10 @@ export function OnboardingArt({
                 <Check size={18} color="white" />
               </View>
               <View>
-                <Text style={styles.floatTitle}>Draft saved on device</Text>
-                <Text style={styles.smallText}>Ready when you are</Text>
+                <Text style={styles.floatTitle}>
+                  {t("Draft saved on device")}
+                </Text>
+                <Text style={styles.smallText}>{t("Ready when you are")}</Text>
               </View>
               <LockKeyhole size={14} color="#047857" />
             </Animated.View>
@@ -240,21 +261,21 @@ export function OnboardingArt({
                   <Smartphone size={20} color="#047857" />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.recordTitle}>Your fieldwork</Text>
+                  <Text style={styles.recordTitle}>{t("Your fieldwork")}</Text>
                   <Text style={styles.smallText}>
-                    Every saved encounter counts
+                    {t("Every saved encounter counts")}
                   </Text>
                 </View>
               </View>
               <View style={styles.divider} />
               <View style={styles.syncRow}>
                 <FileCheck2 size={18} color="#175CD3" />
-                <Text style={styles.floatTitle}>Encounter uploaded</Text>
+                <Text style={styles.floatTitle}>{t("Encounter uploaded")}</Text>
                 <CheckCheck size={19} color="#047857" />
               </View>
               <View style={styles.syncRow}>
                 <FileCheck2 size={18} color="#175CD3" />
-                <Text style={styles.floatTitle}>Server confirmed</Text>
+                <Text style={styles.floatTitle}>{t("Server confirmed")}</Text>
                 <CheckCheck size={19} color="#047857" />
               </View>
             </View>
@@ -269,7 +290,7 @@ export function OnboardingArt({
               ]}
             >
               <CloudUpload size={17} color="#047857" />
-              <Text style={styles.floatTitle}>Back in sync</Text>
+              <Text style={styles.floatTitle}>{t("Back in sync")}</Text>
             </Animated.View>
           </>
         )}

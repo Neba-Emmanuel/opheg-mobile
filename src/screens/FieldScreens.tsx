@@ -1,3 +1,5 @@
+import { useI18n } from "../i18n";
+import { LanguageButton } from "../i18n/LanguageControl";
 import { Eyebrow } from "../WorkspaceDesign";
 import React, { useEffect, useState } from "react";
 import { Image, Linking, Platform, Text, View } from "react-native";
@@ -5,6 +7,8 @@ import { useCentral } from "../CentralContext";
 import { Action, Body, Card, Field, Title, s, colors } from "../ui";
 import type { Navigate } from "../navigation";
 export function SignInScreen({ navigate }: { navigate: Navigate }) {
+  const { t } = useI18n();
+
   const c = useCentral();
   const [email, setEmail] = useState(""),
     [code, setCode] = useState("");
@@ -47,13 +51,23 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
           paddingBottom: 8,
         }}
       >
-        <Image
-          source={require("../../assets/logo-full.png")}
-          accessibilityLabel="Optimum Health Global"
-          resizeMode="contain"
-          style={{ width: 142, height: 62, marginBottom: 12 }}
-        />
-        <Eyebrow>MADE FOR PEOPLE. BUILT FOR THE FIELD.</Eyebrow>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            alignSelf: "stretch",
+          }}
+        >
+          <Image
+            source={require("../../assets/logo-full.png")}
+            accessibilityLabel={t("Optimum Health Global")}
+            resizeMode="contain"
+            style={{ width: 142, height: 62, marginBottom: 12 }}
+          />
+          <LanguageButton />
+        </View>
+        <Eyebrow>{t("MADE FOR PEOPLE. BUILT FOR THE FIELD.")}</Eyebrow>
         <Text
           style={{
             fontSize: 38,
@@ -63,31 +77,35 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
             color: colors.ink,
           }}
         >
-          Welcome back.{"\n"}Let’s make an impact.
+          {t("Welcome back.")}
+          {"\n"}
+          {t("Let’s make an impact.")}
         </Text>
-        <Body>Your community needs you. Your workspace is ready.</Body>
+        <Body>{t("Your community needs you. Your workspace is ready.")}</Body>
       </View>
       <Card>
         <View style={{ gap: 6 }}>
-          <Text style={s.caption}>YOUR VOLUNTEER WORKSPACE</Text>
+          <Text style={s.caption}>{t("YOUR VOLUNTEER WORKSPACE")}</Text>
           <Title>
             {challenge
-              ? "Check your email"
+              ? t("Check your email")
               : c.session
-                ? "Renew your session"
-                : "Sign in securely"}
+                ? t("Renew your session")
+                : t("Sign in securely")}
           </Title>
           <Body>
             {challenge
-              ? `Enter the six-digit code sent to ${challenge.email}.`
-              : "We’ll email you a one-time code. No password to remember."}
+              ? t("Enter the six-digit code sent to {v0}.", {
+                  v0: challenge.email,
+                })
+              : t("We’ll email you a one-time code. No password to remember.")}
           </Body>
         </View>
         {!challenge ? (
           <>
             <Field
-              label="Volunteer email"
-              placeholder="name@example.com"
+              label={t("Volunteer email")}
+              placeholder={t("name@example.com")}
               value={email}
               onChangeText={setEmail}
               autoCapitalize="none"
@@ -98,7 +116,7 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
               maxLength={160}
             />
             <Action
-              label={c.busy ? "Sending code…" : "Email me a code"}
+              label={c.busy ? t("Sending code…") : t("Email me a code")}
               disabled={
                 Platform.OS === "web" ||
                 c.busy ||
@@ -110,7 +128,7 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
         ) : (
           <>
             <Field
-              label="Six-digit sign-in code"
+              label={t("Six-digit sign-in code")}
               placeholder="000000"
               value={code}
               onChangeText={(value) =>
@@ -133,11 +151,11 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
             />
             <Body>
               {expired
-                ? "This code has expired. Request a new one below."
-                : "Your code expires after 10 minutes and works once."}
+                ? t("This code has expired. Request a new one below.")
+                : t("Your code expires after 10 minutes and works once.")}
             </Body>
             <Action
-              label={c.busy ? "Verifying…" : "Verify code & sign in"}
+              label={c.busy ? t("Verifying…") : t("Verify code & sign in")}
               disabled={
                 Platform.OS === "web" || c.busy || code.length !== 6 || expired
               }
@@ -157,14 +175,16 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
             <Action
               secondary
               label={
-                resendIn ? `Resend code in ${resendIn}s` : "Send a new code"
+                resendIn
+                  ? t("Resend code in {v0}s", { v0: resendIn })
+                  : t("Send a new code")
               }
               disabled={c.busy || resendIn > 0}
               onPress={() => void c.action(sendCode)}
             />
             <Action
               secondary
-              label="Use a different email"
+              label={t("Use a different email")}
               disabled={c.busy}
               onPress={() => {
                 setChallenge(null);
@@ -177,16 +197,20 @@ export function SignInScreen({ navigate }: { navigate: Navigate }) {
         <View style={s.banner}>
           <Body>
             {Platform.OS === "web"
-              ? "Secure field sign-in is available in the Android and iOS app."
-              : "Use the email on your existing volunteer record. Check spam if your code hasn’t arrived. Sign-in requires a connection."}
+              ? t(
+                  "Secure field sign-in is available in the Android and iOS app.",
+                )
+              : t(
+                  "Use the email on your existing volunteer record. Check spam if your code hasn’t arrived. Sign-in requires a connection.",
+                )}
           </Body>
         </View>
       </Card>
       <Text style={[s.caption, { textAlign: "center" }]}>
-        English · Africa/Douala
+        {t("English · Africa/Douala")}
       </Text>
       <Action
-        label="Visit OPHEG website ↗"
+        label={t("Visit OPHEG website ↗")}
         secondary
         onPress={() => void Linking.openURL("https://opheg.com")}
       />

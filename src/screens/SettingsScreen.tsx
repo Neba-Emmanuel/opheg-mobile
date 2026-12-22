@@ -1,3 +1,5 @@
+import { LanguageOptions } from "../i18n/LanguageControl";
+import { useI18n } from "../i18n";
 import React, { useRef, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import {
@@ -128,11 +130,9 @@ function Info({ label, value }: { label: string; value: string }) {
 function recordCode(payload: string) {
   try {
     const value = JSON.parse(payload)?.participantCode;
-    return typeof value === "string" && value.trim()
-      ? value
-      : "Saved encounter";
+    return typeof value === "string" && value.trim() ? value : null;
   } catch {
-    return "Saved encounter";
+    return null;
   }
 }
 
@@ -145,6 +145,7 @@ export function SettingsView({
   navigate: Navigate;
   replayIntro: () => void;
 }) {
+  const { language, t } = useI18n();
   const [panel, setPanel] = useState<Panel | null>(null);
   const [operation, setOperation] = useState<"sync" | "signout" | null>(null);
   const running = useRef(false);
@@ -199,8 +200,10 @@ export function SettingsView({
       setOperation(null);
     }
   }
+  const recordLabel = (payload: string) =>
+    recordCode(payload) || t("Saved encounter");
   const recent = c.rows.filter((row) =>
-    `${recordCode(row.payload)} ${row.id}`
+    `${recordLabel(row.payload)} ${row.id}`
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
@@ -211,17 +214,17 @@ export function SettingsView({
           <View style={styles.avatar}>
             <Image
               source={require("../../assets/app-icon.png")}
-              accessibilityLabel="OPHEG Central logo"
+              accessibilityLabel={t("OPHEG Central logo")}
               resizeMode="contain"
               style={{ width: 54, height: 54 }}
             />
           </View>
           <View style={{ flex: 1, gap: 6 }}>
-            <Text style={styles.eyebrow}>YOUR FIELD WORKSPACE</Text>
+            <Text style={styles.eyebrow}>{t("YOUR FIELD WORKSPACE")}</Text>
             <Text style={styles.name}>
               {c.session
-                ? `Volunteer ${c.session.owner}`
-                : "Welcome to Central"}
+                ? t("Volunteer {v0}", { v0: c.session.owner })
+                : t("Welcome to Central")}
             </Text>
           </View>
         </View>
@@ -234,13 +237,13 @@ export function SettingsView({
           }}
         >
           <Badge
-            label={c.session ? "Signed in" : "Signed out"}
+            label={c.session ? t("Signed in") : t("Signed out")}
             tone={c.session ? "green" : "neutral"}
           />
           <Text style={{ color: "#C6D6EB", fontSize: 12 }}>
             {c.session
-              ? "Volunteer field access"
-              : "Sign in to open your workspace"}
+              ? t("Volunteer field access")
+              : t("Sign in to open your workspace")}
           </Text>
         </View>
         <View style={styles.heroLine} />
@@ -251,14 +254,15 @@ export function SettingsView({
           <Text
             style={{ color: "#D8E7F7", flex: 1, fontSize: 12, lineHeight: 19 }}
           >
-            Built for the field. Your saved records stay on this device when you
-            sign out.
+            {t(
+              "Built for the field. Your saved records stay on this device when you sign out.",
+            )}
           </Text>
         </View>
       </View>
 
       <View style={styles.sectionHeading}>
-        <Text style={styles.sectionLabel}>OFFLINE & CONNECTION</Text>
+        <Text style={styles.sectionLabel}>{t("OFFLINE & CONNECTION")}</Text>
         <ShieldCheck size={16} color={colors.green} />
       </View>
       <Card style={{ gap: 18 }}>
@@ -269,15 +273,15 @@ export function SettingsView({
           <View style={{ flex: 1, gap: 4 }}>
             <Title>
               {c.session && c.db
-                ? "Ready for the field"
-                : "Your offline workspace"}
+                ? t("Ready for the field")
+                : t("Your offline workspace")}
             </Title>
             <Text style={styles.subtitle}>
               {!c.session || !c.db
-                ? "Sign in to open your saved workspace"
+                ? t("Sign in to open your saved workspace")
                 : c.online
-                  ? "Network available"
-                  : "Offline · keep collecting"}
+                  ? t("Network available")
+                  : t("Offline · keep collecting")}
             </Text>
           </View>
         </View>
@@ -289,93 +293,97 @@ export function SettingsView({
           ].map((item) => (
             <View key={item.label} style={{ flex: 1, gap: 6 }}>
               <Text style={styles.statNumber}>{item.value}</Text>
-              <Text style={styles.subtitle}>{item.label}</Text>
+              <Text style={styles.subtitle}>{t(item.label)}</Text>
             </View>
           ))}
         </View>
         <Text style={styles.note}>
-          Counts reflect your latest {c.rows.length} saved encounters.
+          {t("Counts reflect your latest {count} saved encounters.", {
+            count: c.rows.length,
+          })}
         </Text>
         <Action
           secondary
-          label="Manage offline records"
+          label={t("Manage offline records")}
           onPress={() => open("storage")}
         />
       </Card>
       <Group>
         <SettingRow
           icon={c.online ? Wifi : WifiOff}
-          title="Connection"
+          title={t("Connection")}
           subtitle={
             c.online
-              ? "Network available · view details"
-              : "Offline · view details"
+              ? t("Network available · view details")
+              : t("Offline · view details")
           }
           onPress={() => open("connection")}
         />
         <Divider />
         <SettingRow
           icon={History}
-          title="Recent encounters"
-          subtitle="Saved on this device"
+          title={t("Recent encounters")}
+          subtitle={t("Saved on this device")}
           onPress={() => open("recent")}
         />
       </Group>
 
-      <Text style={styles.sectionLabel}>PREFERENCES & GUIDANCE</Text>
+      <Text style={styles.sectionLabel}>{t("PREFERENCES & GUIDANCE")}</Text>
       <Group>
         <SettingRow
           icon={Languages}
-          title="Language"
-          subtitle="English (EN)"
+          title={t("Language")}
+          subtitle={language === "fr" ? t("Français (FR)") : t("English (EN)")}
           onPress={() => open("language")}
         />
         <Divider />
         <SettingRow
           icon={Globe2}
-          title="Region & reporting"
-          subtitle="Africa/Douala · XAF"
+          title={t("Region & reporting")}
+          subtitle={t("Africa/Douala · XAF")}
           onPress={() => open("regional")}
         />
         <Divider />
         <SettingRow
           icon={BookOpen}
-          title="Welcome tour"
-          subtitle="Fieldwork, offline saving & sync"
+          title={t("Welcome tour")}
+          subtitle={t("Fieldwork, offline saving & sync")}
           onPress={replayIntro}
         />
       </Group>
-      <Text style={styles.sectionLabel}>WORKSPACE & ACCESS</Text>
+      <Text style={styles.sectionLabel}>{t("WORKSPACE & ACCESS")}</Text>
       <Group>
         <SettingRow
           icon={SlidersHorizontal}
-          title="Shared dictionaries"
-          subtitle="Collection fields, tests & units"
+          title={t("Shared dictionaries")}
+          subtitle={t("Collection fields, tests & units")}
           onPress={() => open("dictionaries")}
         />
         <Divider />
         <SettingRow
           icon={ShieldCheck}
-          title="Roles & access"
-          subtitle="Project membership and staff grants"
+          title={t("Roles & access")}
+          subtitle={t("Project membership and staff grants")}
           onPress={() => open("access")}
         />
         <Divider />
         <SettingRow
           icon={Clock3}
-          title="Audit & export trail"
-          subtitle="How changes are recorded"
+          title={t("Audit & export trail")}
+          subtitle={t("How changes are recorded")}
           onPress={() => open("audit")}
         />
       </Group>
-      <Text style={styles.sectionLabel}>ACCOUNT</Text>
+      <Text style={styles.sectionLabel}>{t("ACCOUNT")}</Text>
       <Group>
         <SettingRow
           icon={RefreshCw}
           title={
-            c.session ? "Renew sign-in session" : "Sign in to collect data"
+            c.session
+              ? t("Renew sign-in session")
+              : t("Sign in to collect data")
           }
-          subtitle="Receive a one-time code by email"
+          subtitle={t("Receive a one-time code by email")}
           onPress={() => navigate("staff_sign_in")}
         />
         {c.session && (
@@ -383,8 +391,8 @@ export function SettingsView({
             <Divider />
             <SettingRow
               icon={LogOut}
-              title="Sign out"
-              subtitle="Keep your saved fieldwork on this device"
+              title={t("Sign out")}
+              subtitle={t("Keep your saved fieldwork on this device")}
               danger
               onPress={() => open("signout")}
             />
@@ -394,61 +402,53 @@ export function SettingsView({
       <View style={styles.footer}>
         <ShieldCheck size={15} color={colors.green} />
         <Text style={styles.note}>
-          OPHEG Central · For the love of humanity
+          {t("OPHEG Central · For the love of humanity")}
         </Text>
       </View>
 
       <BottomSheet
         visible={panel !== null}
-        title={panel ? panelTitles[panel] : "Settings"}
+        title={t(panel ? panelTitles[panel] : "Settings")}
         onClose={close}
       >
         {panel === "connection" && (
           <>
             <Badge
-              label={c.online ? "Network available" : "Offline"}
+              label={c.online ? t("Network available") : t("Offline")}
               tone={c.online ? "green" : "amber"}
             />
             <Body>
               {c.session
-                ? "You’re signed in. Projects and encounter uploads use your OPHEG account."
-                : "Sign in with your volunteer email to load projects and sync encounters."}
+                ? t(
+                    "You’re signed in. Projects and encounter uploads use your OPHEG account.",
+                  )
+                : t(
+                    "Sign in with your volunteer email to load projects and sync encounters.",
+                  )}
             </Body>
-            <Info label="SERVICE ADDRESS" value={apiUrl} />
+            <Info label={t("SERVICE ADDRESS")} value={apiUrl} />
             <Body>
-              Network availability does not confirm that the service is
-              reachable. Record statuses show whether an upload was
-              acknowledged.
+              {t(
+                "Network availability does not confirm that the service is reachable. Record statuses show whether an upload was acknowledged.",
+              )}
             </Body>
           </>
         )}
-        {panel === "language" && (
-          <>
-            <Body>English is the language currently available in Central.</Body>
-            <View style={styles.selectedOption}>
-              <Languages color={colors.blue} size={22} />
-              <View style={{ flex: 1, gap: 3 }}>
-                <Text style={s.label}>English</Text>
-                <Text style={styles.subtitle}>EN · Current app language</Text>
-              </View>
-              <Check size={21} color={colors.blue} />
-            </View>
-            <Body>
-              French translation is planned. Additional language choices will
-              appear here when available.
-            </Body>
-          </>
-        )}
+        {panel === "language" && <LanguageOptions />}
         {panel === "regional" && (
           <>
-            <Body>Current reporting defaults for your workspace.</Body>
-            <Info label="REPORTING TIMEZONE" value="Africa/Douala" />
+            <Body>{t("Current reporting defaults for your workspace.")}</Body>
+            <Info label={t("REPORTING TIMEZONE")} value="Africa/Douala" />
             <Divider />
-            <Info label="CURRENCY" value="Central African CFA franc · XAF" />
+            <Info
+              label={t("CURRENCY")}
+              value={t("Central African CFA franc \u00b7 XAF")}
+            />
             <View style={s.banner}>
               <Body>
-                Capture timestamps are stored in UTC. These reporting defaults
-                are currently fixed.
+                {t(
+                  "Capture timestamps are stored in UTC. These reporting defaults are currently fixed.",
+                )}
               </Body>
             </View>
           </>
@@ -460,36 +460,41 @@ export function SettingsView({
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={s.label}>
                   {c.db
-                    ? "Encrypted workspace open"
-                    : "No secure workspace open"}
+                    ? t("Encrypted workspace open")
+                    : t("No secure workspace open")}
                 </Text>
                 <Text style={styles.subtitle}>
-                  Local records are retained when you sign out.
+                  {t("Local records are retained when you sign out.")}
                 </Text>
               </View>
             </View>
             <Info
-              label="LATEST SAVED ENCOUNTERS"
-              value={`${pending} pending · ${review} need review · ${uploaded} uploaded`}
+              label={t("LATEST SAVED ENCOUNTERS")}
+              value={t(
+                "{pending} pending · {review} need review · {uploaded} uploaded",
+                { pending, review, uploaded },
+              )}
             />
             <Body>
-              These counts cover the latest {c.rows.length} saved encounters on
-              this account. Records are marked uploaded only after server
-              acknowledgment.
+              {t(
+                "These counts cover the latest {count} saved encounters on this account. Records are marked uploaded only after server acknowledgment.",
+                { count: c.rows.length },
+              )}
             </Body>
             <Body>
-              Central retries queued encounters when connectivity returns and
-              while the app is active. Keep the app open to check progress.
-              Records needing review require attention before they can upload.
+              {t(
+                "Central retries queued encounters when connectivity returns and while the app is active. Keep the app open to check progress. Records needing review require attention before they can upload.",
+              )}
             </Body>
             {!c.online && (
               <Body>
-                You’re offline. Saved fieldwork stays on this device; reconnect
-                to sync.
+                {t(
+                  "You’re offline. Saved fieldwork stays on this device; reconnect to sync.",
+                )}
               </Body>
             )}
             <Action
-              label={operation === "sync" ? "Syncing…" : "Sync now"}
+              label={operation === "sync" ? t("Syncing…") : t("Sync now")}
               disabled={
                 !c.session || !c.db || !c.online || c.busy || operation !== null
               }
@@ -497,7 +502,7 @@ export function SettingsView({
             />
             <Action
               secondary
-              label="View recent encounters"
+              label={t("View recent encounters")}
               disabled={operation !== null}
               onPress={() => open("recent")}
             />
@@ -506,13 +511,15 @@ export function SettingsView({
         {panel === "recent" && (
           <>
             <Body>
-              Your latest {c.rows.length} saved encounters on this device.
-              Uploaded means the server acknowledged receipt.
+              {t(
+                "Your latest {count} saved encounters on this device. Uploaded means the server acknowledged receipt.",
+                { count: c.rows.length },
+              )}
             </Body>
             {!!c.rows.length && (
               <SearchBar
-                label="Search recent encounters"
-                placeholder="Search participant code or reference"
+                label={t("Search recent encounters")}
+                placeholder={t("Search participant code or reference")}
                 value={query}
                 onChangeText={setQuery}
               />
@@ -520,25 +527,26 @@ export function SettingsView({
             {!recent.length && (
               <Body>
                 {c.rows.length
-                  ? "No encounters match your search."
-                  : "No encounters saved in this workspace yet."}
+                  ? t("No encounters match your search.")
+                  : t("No encounters saved in this workspace yet.")}
               </Body>
             )}
             {recent.map((row) => (
               <View key={row.id} style={styles.record}>
                 <View style={{ gap: 5 }}>
-                  <Text style={s.label}>{recordCode(row.payload)}</Text>
+                  <Text style={s.label}>{recordLabel(row.payload)}</Text>
                   <Text selectable style={styles.note}>
-                    Reference {row.id.slice(0, 8)}
+                    {t("Reference") + " "}
+                    {row.id.slice(0, 8)}
                   </Text>
                 </View>
                 <Badge
                   label={
                     row.state === "synced"
-                      ? "Uploaded"
+                      ? t("Uploaded")
                       : row.state === "review"
-                        ? "Needs review"
-                        : "Pending upload"
+                        ? t("Needs review")
+                        : t("Pending upload")
                   }
                   tone={row.state === "synced" ? "green" : "amber"}
                 />
@@ -549,17 +557,20 @@ export function SettingsView({
         {panel === "dictionaries" && (
           <>
             <Body>
-              Project form definitions describe the collection fields and units
-              used by volunteers.
+              {t(
+                "Project form definitions describe the collection fields and units used by volunteers.",
+              )}
             </Body>
             <View style={s.banner}>
               <Body>
-                A shared organisation-wide dictionary has not been configured.
+                {t(
+                  "A shared organisation-wide dictionary has not been configured.",
+                )}
               </Body>
             </View>
             <Action
               secondary
-              label="Open collection forms"
+              label={t("Open collection forms")}
               onPress={() => {
                 close();
                 navigate("form_builder");
@@ -570,25 +581,31 @@ export function SettingsView({
         {panel === "access" && (
           <>
             <Body>
-              Access is checked by the backend for each request. Your project
-              membership and any separate module grants determine what you can
-              do.
+              {t(
+                "Access is checked by the backend for each request. Your project membership and any separate module grants determine what you can do.",
+              )}
             </Body>
             <Info
-              label="ACTIVE VOLUNTEERS"
-              value="Can create projects and collect in projects assigned for collection."
+              label={t("ACTIVE VOLUNTEERS")}
+              value={t(
+                "Can create projects and collect in projects assigned for collection.",
+              )}
             />
             <Info
-              label="PROJECT MEMBERSHIP"
-              value="Viewer: read project data. Collector: collect field data. Manager: manage project work and assignments."
+              label={t("PROJECT MEMBERSHIP")}
+              value={t(
+                "Viewer: read project data. Collector: collect field data. Manager: manage project work and assignments.",
+              )}
             />
             <Info
-              label="RESTRICTED MODULES"
-              value="Separate reader, editor or approver grants are required in addition to project membership."
+              label={t("RESTRICTED MODULES")}
+              value={t(
+                "Separate reader, editor or approver grants are required in addition to project membership.",
+              )}
             />
             <Action
               secondary
-              label="Open people & assignments"
+              label={t("Open people & assignments")}
               onPress={() => {
                 close();
                 navigate("people_partners");
@@ -599,20 +616,26 @@ export function SettingsView({
         {panel === "audit" && (
           <>
             <Body>
-              Project and record changes are versioned and recorded with the
-              actor in the workspace audit log.
+              {t(
+                "Project and record changes are versioned and recorded with the actor in the workspace audit log.",
+              )}
             </Body>
             <Info
-              label="ENCOUNTER UPLOADS"
-              value="Server acknowledgment confirms receipt. A network connection alone does not confirm an upload."
+              label={t("ENCOUNTER UPLOADS")}
+              value={t(
+                "Server acknowledgment confirms receipt. A network connection alone does not confirm an upload.",
+              )}
             />
             <Info
-              label="RECORD CHANGES"
-              value="Version checks help prevent overwriting a newer record."
+              label={t("RECORD CHANGES")}
+              value={t(
+                "Version checks help prevent overwriting a newer record.",
+              )}
             />
             <Body>
-              This sheet explains record tracking. An audit browser and file
-              export are not available here yet.
+              {t(
+                "This sheet explains record tracking. An audit browser and file export are not available here yet.",
+              )}
             </Body>
           </>
         )}
@@ -621,28 +644,34 @@ export function SettingsView({
             <View style={styles.selectedOption}>
               <ShieldCheck size={24} color={colors.green} />
               <View style={{ flex: 1 }}>
-                <Text style={s.label}>Your fieldwork stays on this device</Text>
+                <Text style={s.label}>
+                  {t("Your fieldwork stays on this device")}
+                </Text>
               </View>
             </View>
             <Body>
-              Your current encounter draft will be saved before sign-out. Saved
-              drafts and queued records remain encrypted. Sign in with the same
-              volunteer account to resume them.
+              {t(
+                "Your current encounter draft will be saved before sign-out. Saved drafts and queued records remain encrypted. Sign in with the same volunteer account to resume them.",
+              )}
             </Body>
             <Body>
-              In your latest {c.rows.length} encounters: {pending} pending
-              upload; {review} needing review.
+              {t(
+                "In your latest {count} encounters: {pending} pending upload; {review} needing review.",
+                { count: c.rows.length, pending, review },
+              )}
             </Body>
             <Action
               label={
-                operation === "signout" ? "Signing out…" : "Sign out of Central"
+                operation === "signout"
+                  ? t("Signing out…")
+                  : t("Sign out of Central")
               }
               disabled={c.busy || operation !== null}
               onPress={() => void run("signout")}
             />
             <Action
               secondary
-              label="Stay signed in"
+              label={t("Stay signed in")}
               disabled={operation !== null}
               onPress={close}
             />
@@ -660,7 +689,7 @@ export function SettingsView({
             ]}
           >
             <Text style={[s.body, failed && { color: colors.danger }]}>
-              {feedback}
+              {t(feedback)}
             </Text>
           </View>
         )}

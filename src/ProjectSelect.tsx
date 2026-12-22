@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import React, { useState } from "react";
 import { Keyboard, Pressable, Text, View } from "react-native";
 import { Check, ChevronDown, FolderOpen } from "lucide-react-native";
@@ -16,6 +17,8 @@ export function ProjectSelect({
   onChange: (project: Project) => void;
   disabled?: boolean;
 }) {
+  const { t, tn } = useI18n();
+
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const selected = projects.find((p) => p.id === value);
@@ -33,7 +36,9 @@ export function ProjectSelect({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
-          selected ? `Change project, ${selected.name}` : "Choose a project"
+          selected
+            ? t("Change project, {v0}", { v0: selected.name })
+            : t("Choose a project")
         }
         accessibilityState={{ disabled, expanded: open }}
         disabled={disabled}
@@ -58,37 +63,44 @@ export function ProjectSelect({
         <FolderOpen size={23} color={colors.blue} />
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={[s.label, { color: colors.ink }]}>
-            {selected?.name || "Choose a project"}
+            {selected?.name || t("Choose a project")}
           </Text>
           <Text style={s.caption}>
             {selected
               ? `${selected.code} · ${selected.geography}`
-              : "Browse your assigned projects"}
+              : t("Browse your assigned projects")}
           </Text>
         </View>
         <ChevronDown size={20} color={colors.blue} />
       </Pressable>
       <BottomSheet
         visible={open && !disabled}
-        title="Choose a project"
+        title={t("Choose a project")}
         onClose={close}
       >
-        <Body>Choose the project for this workspace or field visit.</Body>
+        <Body>
+          {t("Choose the project for this workspace or field visit.")}
+        </Body>
         <SearchBar
-          label="Search projects"
-          placeholder="Search name, code or area"
+          label={t("Search projects")}
+          placeholder={t("Search name, code or area")}
           value={query}
           onChangeText={setQuery}
         />
         <Text accessibilityLiveRegion="polite" style={s.caption}>
-          {matches.length} {matches.length === 1 ? "project" : "projects"}{" "}
-          available
+          {tn(
+            "{count} project available",
+            "{count} projects available",
+            matches.length,
+          )}
         </Text>
         {!matches.length && (
           <Body>
             {projects.length
-              ? "No matching projects. Try another name or clear your search."
-              : "No assigned projects are available yet."}
+              ? t(
+                  "No matching projects. Try another name or clear your search.",
+                )
+              : t("No assigned projects are available yet.")}
           </Body>
         )}
         {matches.map((project) => (

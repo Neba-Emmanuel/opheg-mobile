@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import React, { useEffect, useRef, useState } from "react";
 import * as Crypto from "expo-crypto";
 import { useWorkspace } from "../WorkspaceContext";
@@ -5,6 +6,8 @@ import { useCentral } from "../CentralContext";
 import { Action, Body, Card, Chips, Field, Heading, Row, Title } from "../ui";
 import { ModuleScreen, ProjectPicker, WorkspaceGate } from "./WorkspaceModule";
 export function PeopleScreen() {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [tab, setTab] = useState("Team"),
@@ -55,40 +58,41 @@ export function PeopleScreen() {
   return (
     <>
       <Heading
-        title="People & partners"
-        subtitle="Project team assignments and partnership records"
+        title={t("People & partners")}
+        subtitle={t("Project team assignments and partnership records")}
       />
       <Chips
         items={["Team", "Partners & MoUs"]}
         value={tab}
         onChange={setTab}
+        getLabel={t}
       />
       {tab === "Partners & MoUs" ? (
         <ModuleScreen kind="partner" />
       ) : (
         <>
           <ProjectPicker />
-          {error && <Body>{error}</Body>}
+          {error && <Body>{t(error)}</Body>}
           {people.map((person) => (
             <Row
               key={person.account_id}
               title={person.displayName}
               subtitle={person.volunteerId}
-              badge={person.role}
+              badge={t(person.role)}
             />
           ))}
           {!people.length && (
             <Body>
               {c.online
-                ? "No team members loaded."
-                : "Connect to load the project team."}
+                ? t("No team members loaded.")
+                : t("Connect to load the project team.")}
             </Body>
           )}
           {w.selected.role === "manager" && (
             <Card>
-              <Title>Assign a volunteer</Title>
+              <Title>{t("Assign a volunteer")}</Title>
               <Field
-                label="Volunteer matricule"
+                label={t("Volunteer matricule")}
                 value={matricule}
                 onChangeText={setMatricule}
                 autoCapitalize="characters"
@@ -97,9 +101,10 @@ export function PeopleScreen() {
                 items={["viewer", "collector", "manager", "remove"]}
                 value={role}
                 onChange={setRole}
+                getLabel={t}
               />
               <Action
-                label="Save assignment"
+                label={t("Save assignment")}
                 disabled={
                   !matricule.trim() || !c.online || w.saving || !!w.pending
                 }
@@ -120,7 +125,7 @@ export function PeopleScreen() {
             </Card>
           )}
           <Action
-            label="Refresh team"
+            label={t("Refresh team")}
             secondary
             disabled={!c.online}
             onPress={() => void refresh()}

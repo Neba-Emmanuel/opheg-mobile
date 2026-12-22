@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { ProjectSelect } from "../ProjectSelect";
 import React, { useContext, useState } from "react";
 import { ScreenScrollContext } from "../ScreenScrollContext";
@@ -90,6 +91,8 @@ export function EncounterView({
   navigate: Navigate;
   onStepChange?: () => void;
 }) {
+  const { t, intlLocale } = useI18n();
+
   const [step, setStep] = useState(0),
     [showErrors, setShowErrors] = useState(false);
   const projects = w.projects.filter(
@@ -108,9 +111,9 @@ export function EncounterView({
   const activities = [
     ...new Set([
       ...recentChoices(c.rows, "activity", c.form.projectId),
-      "Health screening",
-      "Health education",
-      "Community visit",
+      t("Health screening"),
+      t("Health education"),
+      t("Community visit"),
     ]),
   ].slice(0, 5);
   function update(key: string, value: string) {
@@ -157,13 +160,17 @@ export function EncounterView({
           <ClipboardList size={22} color={colors.blue} />
         </View>
         <View style={{ flex: 1, gap: 3 }}>
-          <Heading title="Field encounter" compact />
+          <Heading title={t("Field encounter")} compact />
           <Text style={s.caption}>
-            Step {step + 1} of {steps.length} · {steps[step]}
+            {t("Step {current} of {total} · {stage}", {
+              current: step + 1,
+              total: steps.length,
+              stage: t(steps[step]),
+            })}
           </Text>
         </View>
         <Badge
-          label={c.online ? "Online" : "Offline"}
+          label={c.online ? t("Online") : t("Offline")}
           tone={c.online ? "green" : "amber"}
         />
       </View>
@@ -188,12 +195,20 @@ export function EncounterView({
           ]}
         >
           {c.draftStatus === "error"
-            ? "Draft not saved. Use Save draft to retry."
+            ? t("Draft not saved. Use Save draft to retry.")
             : c.draftStatus === "saving"
-              ? "Saving draft on this device…"
+              ? t("Saving draft on this device…")
               : c.draftStatus === "saved"
-                ? `Draft saved on device${c.draftSavedAt ? " · " + new Date(c.draftSavedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}`
-                : "Drafts save automatically as you work."}
+                ? t("Draft saved on device{v0}", {
+                    v0: c.draftSavedAt
+                      ? " · " +
+                        new Date(c.draftSavedAt).toLocaleTimeString(
+                          intlLocale,
+                          { hour: "2-digit", minute: "2-digit" },
+                        )
+                      : "",
+                  })
+                : t("Drafts save automatically as you work.")}
         </Text>
       </View>
       <StepRail
@@ -208,13 +223,14 @@ export function EncounterView({
           <Card>
             <View style={e.cardTitle}>
               <Text style={e.number}>01</Text>
-              <Title>Participant & visit</Title>
+              <Title>{t("Participant & visit")}</Title>
             </View>
             <Body>
-              Required details first. Tap a recent choice or enter something
-              new.
+              {t(
+                "Required details first. Tap a recent choice or enter something new.",
+              )}
             </Body>
-            <Text style={s.label}>Project *</Text>
+            <Text style={s.label}>{t("Project *")}</Text>
             {projects.length ? (
               <ProjectSelect
                 projects={projects}
@@ -224,18 +240,19 @@ export function EncounterView({
               />
             ) : (
               <Body>
-                No collection projects available. Create a project or ask to be
-                assigned, then refresh your workspace.
+                {t(
+                  "No collection projects available. Create a project or ask to be assigned, then refresh your workspace.",
+                )}
               </Body>
             )}
             {!!error("projectId") && (
-              <Text style={e.error}>{error("projectId")}</Text>
+              <Text style={e.error}>{t(error("projectId") || "")}</Text>
             )}
             <Field
-              label="Participant code *"
+              label={t("Participant code *")}
               value={c.form.participantCode || ""}
               onChangeText={(value) => update("participantCode", value)}
-              placeholder="Existing code or generate a new one"
+              placeholder={t("Existing code or generate a new one")}
               autoCapitalize="none"
               autoCorrect={false}
               maxLength={80}
@@ -244,7 +261,7 @@ export function EncounterView({
             <Action
               small
               secondary
-              label="Generate a new anonymous code"
+              label={t("Generate a new anonymous code")}
               disabled={c.busy || !!c.form.participantCode?.trim()}
               onPress={() =>
                 update(
@@ -258,17 +275,18 @@ export function EncounterView({
               }
             />
             <Text style={e.hint}>
-              Use an existing code for a returning participant. Generate a code
-              only for someone new.
+              {t(
+                "Use an existing code for a returning participant. Generate a code only for someone new.",
+              )}
             </Text>
             {!!error("participantCode") && (
-              <Text style={e.error}>{error("participantCode")}</Text>
+              <Text style={e.error}>{t(error("participantCode") || "")}</Text>
             )}
             <Field
-              label="Community / health area *"
+              label={t("Community / health area *")}
               value={c.form.location || ""}
               onChangeText={(value) => update("location", value)}
-              placeholder="Where are you collecting today?"
+              placeholder={t("Where are you collecting today?")}
               maxLength={200}
               editable={!c.busy}
             />
@@ -285,19 +303,19 @@ export function EncounterView({
               <Action
                 small
                 secondary
-                label={"Use project area: " + project.geography}
+                label={t("Use project area: ") + project.geography}
                 disabled={c.busy}
                 onPress={() => update("location", project.geography)}
               />
             )}
             {!!error("location") && (
-              <Text style={e.error}>{error("location")}</Text>
+              <Text style={e.error}>{t(error("location") || "")}</Text>
             )}
             <Field
-              label="Outreach activity *"
+              label={t("Outreach activity *")}
               value={c.form.activity || ""}
               onChangeText={(value) => update("activity", value)}
-              placeholder="Choose below or enter an activity"
+              placeholder={t("Choose below or enter an activity")}
               maxLength={200}
               editable={!c.busy}
             />
@@ -309,20 +327,24 @@ export function EncounterView({
               }}
             />
             {!!error("activity") && (
-              <Text style={e.error}>{error("activity")}</Text>
+              <Text style={e.error}>{t(error("activity") || "")}</Text>
             )}
           </Card>
           <Card style={{ backgroundColor: c.consent ? "#EDF7F0" : "white" }}>
             <View style={s.two}>
               <ShieldCheck size={24} color={colors.green} />
               <View style={{ flex: 1, gap: 5 }}>
-                <Title>Permission to collect *</Title>
+                <Title>{t("Permission to collect *")}</Title>
                 <Body>
-                  The participant agreed to this encounter being recorded.
+                  {t(
+                    "The participant agreed to this encounter being recorded.",
+                  )}
                 </Body>
               </View>
               <Switch
-                accessibilityLabel="Participant consent to collect encounter"
+                accessibilityLabel={t(
+                  "Participant consent to collect encounter",
+                )}
                 value={c.consent}
                 disabled={c.busy}
                 onValueChange={c.setConsent}
@@ -330,7 +352,7 @@ export function EncounterView({
               />
             </View>
             {!!error("consent") && (
-              <Text style={e.error}>{error("consent")}</Text>
+              <Text style={e.error}>{t(error("consent") || "")}</Text>
             )}
           </Card>
         </>
@@ -340,21 +362,21 @@ export function EncounterView({
           <Card>
             <View style={e.cardTitle}>
               <Text style={e.number}>02</Text>
-              <Title>Measurements</Title>
+              <Title>{t("Measurements")}</Title>
             </View>
             <Body>
-              Add only what you measured. Blank fields mean not recorded.
+              {t("Add only what you measured. Blank fields mean not recorded.")}
             </Body>
             <View style={e.measureHeading}>
               <HeartPulse size={19} color={colors.green} />
-              <Text style={s.label}>Blood pressure · mmHg, sitting</Text>
+              <Text style={s.label}>{t("Blood pressure · mmHg, sitting")}</Text>
             </View>
             {pressure ? (
               <View style={e.columns}>
                 {(["Systolic", "Diastolic"] as const).map((label, index) => (
                   <View key={label} style={{ flex: 1 }}>
                     <Field
-                      label={label}
+                      label={t(label)}
                       value={pressure[index]}
                       onChangeText={(value) =>
                         update(
@@ -377,15 +399,15 @@ export function EncounterView({
               </View>
             ) : (
               <Field
-                label="Previously entered blood pressure"
+                label={t("Previously entered blood pressure")}
                 value={c.form.bloodPressure || ""}
                 onChangeText={(value) => update("bloodPressure", value)}
                 editable={!c.busy}
-                placeholder="Systolic/diastolic"
+                placeholder={t("Systolic/diastolic")}
               />
             )}
             {!!error("bloodPressure") && (
-              <Text style={e.error}>{error("bloodPressure")}</Text>
+              <Text style={e.error}>{t(error("bloodPressure") || "")}</Text>
             )}
             <View style={e.columns}>
               {[
@@ -394,9 +416,11 @@ export function EncounterView({
               ].map((field) => (
                 <View key={field.key} style={{ flex: 1, gap: 6 }}>
                   <Field
-                    label={field.label}
+                    label={t(field.label)}
                     value={c.form[field.key] || ""}
-                    onChangeText={(value) => update(field.key, value)}
+                    onChangeText={(value) =>
+                      update(field.key, value.replace(",", "."))
+                    }
                     keyboardType="decimal-pad"
                     editable={!c.busy}
                     maxLength={12}
@@ -404,15 +428,17 @@ export function EncounterView({
                     style={e.measureInput}
                   />
                   {!!error(field.key) && (
-                    <Text style={e.error}>{error(field.key)}</Text>
+                    <Text style={e.error}>{t(error(field.key) || "")}</Text>
                   )}
                 </View>
               ))}
             </View>
             <Field
-              label="Weight · kg"
+              label={t("Weight · kg")}
               value={c.form.weight || ""}
-              onChangeText={(value) => update("weight", value)}
+              onChangeText={(value) =>
+                update("weight", value.replace(",", "."))
+              }
               keyboardType="decimal-pad"
               editable={!c.busy}
               maxLength={12}
@@ -420,11 +446,12 @@ export function EncounterView({
               style={e.measureInput}
             />
             {!!error("weight") && (
-              <Text style={e.error}>{error("weight")}</Text>
+              <Text style={e.error}>{t(error("weight") || "")}</Text>
             )}
             <Text style={e.hint}>
-              These are recorded measurements. The app does not interpret or
-              diagnose them.
+              {t(
+                "These are recorded measurements. The app does not interpret or diagnose them.",
+              )}
             </Text>
           </Card>
         </>
@@ -433,14 +460,16 @@ export function EncounterView({
         <Card>
           <View style={e.cardTitle}>
             <Text style={e.number}>{String(step + 1).padStart(2, "0")}</Text>
-            <Title>{details[step - 2].title}</Title>
+            <Title>{t(details[step - 2].title)}</Title>
           </View>
           <Body>
-            {details[step - 2].description}. Leave this blank if it was not part
-            of the encounter.
+            {t(details[step - 2].description)}
+            {t(". Leave this blank if it was not part of the encounter.")}
           </Body>
           <Field
-            label={details[step - 2].title + " notes"}
+            label={t("{section} notes", {
+              section: t(details[step - 2].title),
+            })}
             value={c.form[details[step - 2].key] || ""}
             onChangeText={(value) => update(details[step - 2].key, value)}
             multiline
@@ -448,27 +477,28 @@ export function EncounterView({
             editable={!c.busy}
             placeholder={
               step === 2
-                ? "History, symptoms and examination observations"
+                ? t("History, symptoms and examination observations")
                 : step === 3
-                  ? "Consultation findings and the plan discussed"
+                  ? t("Consultation findings and the plan discussed")
                   : step === 4
-                    ? "Specimen or test collection notes"
-                    : "Referral destination, reason and follow-up plan"
+                    ? t("Specimen or test collection notes")
+                    : t("Referral destination, reason and follow-up plan")
             }
           />
           {!!error(details[step - 2].key) && (
-            <Text style={e.error}>{error(details[step - 2].key)}</Text>
+            <Text style={e.error}>{t(error(details[step - 2].key) || "")}</Text>
           )}
           {step === 4 && (
             <View style={s.banner}>
               <Body>
-                These are encounter notes. Result verification is handled in the
-                laboratory register.
+                {t(
+                  "These are encounter notes. Result verification is handled in the laboratory register.",
+                )}
               </Body>
               <Action
                 small
                 secondary
-                label="Open laboratory register"
+                label={t("Open laboratory register")}
                 disabled={c.busy}
                 onPress={() => navigate("laboratory_queue")}
               />
@@ -481,26 +511,31 @@ export function EncounterView({
           <Card>
             <View style={e.cardTitle}>
               <Text style={e.number}>07</Text>
-              <Title>Finish the encounter</Title>
+              <Title>{t("Finish the encounter")}</Title>
             </View>
             <Field
-              label="Encounter note *"
+              label={t("Encounter note *")}
               value={c.form.notes || ""}
               onChangeText={(value) => update("notes", value)}
               multiline
               maxLength={4000}
               editable={!c.busy}
-              placeholder="Briefly record what was done, discussed or arranged."
+              placeholder={t(
+                "Briefly record what was done, discussed or arranged.",
+              )}
             />
-            {!!error("notes") && <Text style={e.error}>{error("notes")}</Text>}
+            {!!error("notes") && (
+              <Text style={e.error}>{t(error("notes") || "")}</Text>
+            )}
             <Text style={e.hint}>
-              A short note is enough. Add further clinical detail below only
-              when relevant.
+              {t(
+                "A short note is enough. Add further clinical detail below only when relevant.",
+              )}
             </Text>
           </Card>
           <Card>
-            <Title>Clinical sections</Title>
-            <Body>Review any relevant notes before saving.</Body>
+            <Title>{t("Clinical sections")}</Title>
+            <Body>{t("Review any relevant notes before saving.")}</Body>
             {details.map((detail, index) => (
               <Pressable
                 key={detail.key}
@@ -509,12 +544,14 @@ export function EncounterView({
                 style={e.optionalButton}
               >
                 <View style={{ flex: 1, gap: 4 }}>
-                  <Text style={s.label}>{detail.title}</Text>
+                  <Text style={s.label}>{t(detail.title)}</Text>
                   <Text numberOfLines={2} style={e.hint}>
-                    {c.form[detail.key]?.trim() || "Not recorded"}
+                    {c.form[detail.key]?.trim() || t("Not recorded")}
                   </Text>
                 </View>
-                <Text style={{ color: colors.blue, fontSize: 12 }}>Edit</Text>
+                <Text style={{ color: colors.blue, fontSize: 12 }}>
+                  {t("Edit")}
+                </Text>
               </Pressable>
             ))}
           </Card>
@@ -525,7 +562,7 @@ export function EncounterView({
                 color={issues.length ? colors.muted : colors.green}
               />
               <Title>
-                {issues.length ? "Check before saving" : "Ready to save"}
+                {issues.length ? t("Check before saving") : t("Ready to save")}
               </Title>
             </View>
             {[
@@ -547,19 +584,19 @@ export function EncounterView({
               .filter(([, value]) => value)
               .map(([label, value]) => (
                 <View style={e.summaryRow} key={label}>
-                  <Text style={e.hint}>{label}</Text>
+                  <Text style={e.hint}>{t(label || "")}</Text>
                   <Text style={e.summaryValue}>{value}</Text>
                 </View>
               ))}
             <View style={e.summaryRow}>
-              <Text style={e.hint}>Consent</Text>
+              <Text style={e.hint}>{t("Consent")}</Text>
               <Text
                 style={[
                   e.summaryValue,
                   { color: c.consent ? colors.green : colors.danger },
                 ]}
               >
-                {c.consent ? "Recorded" : "Required"}
+                {c.consent ? t("Recorded") : t("Required")}
               </Text>
             </View>
             {!!issues.length && (
@@ -574,7 +611,7 @@ export function EncounterView({
                       onStepChange?.();
                     }}
                   >
-                    <Text style={e.error}>{issue.message} →</Text>
+                    <Text style={e.error}>{t(issue.message)} →</Text>
                   </Pressable>
                 ))}
               </View>
@@ -586,7 +623,7 @@ export function EncounterView({
         {step > 0 && (
           <Action
             secondary
-            label="Back"
+            label={t("Back")}
             disabled={c.busy}
             onPress={() => go(step - 1)}
           />
@@ -595,10 +632,10 @@ export function EncounterView({
           <Action
             label={
               c.busy
-                ? "Saving…"
+                ? t("Saving…")
                 : step === reviewStep
-                  ? "Save & start next participant"
-                  : "Next: " + steps[step + 1]
+                  ? t("Save & start next participant")
+                  : t("Next: {stage}", { stage: t(steps[step + 1]) })
             }
             disabled={c.busy || !c.db}
             onPress={() =>
@@ -610,7 +647,7 @@ export function EncounterView({
       {step === 0 && (
         <Action
           secondary
-          label="Go straight to review"
+          label={t("Go straight to review")}
           disabled={c.busy || !c.db}
           onPress={() => go(reviewStep)}
         />
@@ -619,14 +656,17 @@ export function EncounterView({
         small
         secondary
         label={
-          c.draftStatus === "error" ? "Retry saving draft" : "Save draft now"
+          c.draftStatus === "error"
+            ? t("Retry saving draft")
+            : t("Save draft now")
         }
         disabled={c.busy || !c.db}
         onPress={() => void c.action(c.saveDraft)}
       />
       <Text style={e.footnote}>
-        Every new encounter starts blank. Completed records stay encrypted on
-        this device until the server acknowledges the upload.
+        {t(
+          "Every new encounter starts blank. Completed records stay encrypted on this device until the server acknowledges the upload.",
+        )}
       </Text>
     </>
   );

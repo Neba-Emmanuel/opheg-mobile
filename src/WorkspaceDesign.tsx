@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import { Icon } from "./Icon";
 import React, { useEffect, useRef } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -168,7 +169,9 @@ export function StepRail({
   index: number;
   onChange: (index: number) => void;
 }) {
-  const rail = useRef<ScrollView>(null);
+  const { t } = useI18n();
+
+  const rail = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const overflow = items.length > 3;
   useEffect(() => {
     if (overflow)
@@ -182,7 +185,11 @@ export function StepRail({
       {items.map((item, i) => (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${item}, step ${i + 1} of ${items.length}`}
+          accessibilityLabel={t("{v0}, step {v1} of {v2}", {
+            v0: t(item),
+            v1: i + 1,
+            v2: items.length,
+          })}
           accessibilityState={{ selected: index === i }}
           onPress={() => onChange(i)}
           key={item}
@@ -214,7 +221,7 @@ export function StepRail({
               i === index && { color: colors.green, fontWeight: "700" },
             ]}
           >
-            {item}
+            {t(item)}
           </Text>
         </Pressable>
       ))}
@@ -241,10 +248,12 @@ export function ProjectCard({
   project: Project;
   onPress: () => void;
 }) {
+  const { t, intlLocale } = useI18n();
+
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Open ${project.name}`}
+      accessibilityLabel={t("Open {v0}", { v0: project.name })}
       onPress={onPress}
       style={({ pressed }) => [
         d.project,
@@ -260,7 +269,7 @@ export function ProjectCard({
           <Text style={d.projectProgramme}>{project.programme}</Text>
         </View>
         <Badge
-          label={project.status}
+          label={t(project.status)}
           tone={project.status === "Active" ? "green" : "neutral"}
         />
       </View>
@@ -271,8 +280,8 @@ export function ProjectCard({
       </View>
       <View style={d.projectFooter}>
         <Text style={d.projectMeta}>
-          {Number(project.budget).toLocaleString()}{" "}
-          <Text style={{ fontSize: 10 }}>XAF BUDGET</Text>
+          {Number(project.budget).toLocaleString(intlLocale)}{" "}
+          <Text style={{ fontSize: 10 }}>{t("XAF BUDGET")}</Text>
         </Text>
         <View style={d.openArrow}>
           <ArrowUpRight size={17} color={colors.green} />
@@ -304,6 +313,8 @@ export function HomeOverview({
   onProject: (project: Project) => void;
   onSync: () => void;
 }) {
+  const { t, intlLocale } = useI18n();
+
   const actions = [
     {
       title: "Collect data",
@@ -343,10 +354,10 @@ export function HomeOverview({
   return (
     <>
       <View style={{ gap: 7 }}>
-        <Eyebrow>YOUR FIELD WORKSPACE</Eyebrow>
-        <Text style={d.greeting}>Ready to make a difference?</Text>
+        <Eyebrow>{t("YOUR FIELD WORKSPACE")}</Eyebrow>
+        <Text style={d.greeting}>{t("Ready to make a difference?")}</Text>
         <Text style={d.date}>
-          {new Date().toLocaleDateString(undefined, {
+          {new Date().toLocaleDateString(intlLocale, {
             weekday: "long",
             month: "long",
             day: "numeric",
@@ -360,26 +371,31 @@ export function HomeOverview({
         <View style={{ gap: 11, alignItems: "flex-start" }}>
           <View style={d.heroTag}>
             <Sparkles size={12} color="#DDE9BB" />
-            <Text style={d.heroEyebrow}>EVERY ENCOUNTER MATTERS</Text>
+            <Text style={d.heroEyebrow}>{t("EVERY ENCOUNTER MATTERS")}</Text>
           </View>
-          <Text style={d.heroTitle}>Small actions.{"\n"}Lasting impact.</Text>
+          <Text style={d.heroTitle}>
+            {t("Small actions.")}
+            {"\n"}
+            {t("Lasting impact.")}
+          </Text>
           <Text style={d.heroBody}>
-            Be present for your community.{"\n"}We’ll keep your fieldwork
-            together.
+            {t("Be present for your community.")}
+            {"\n"}
+            {t("We’ll keep your fieldwork together.")}
           </Text>
           <Pressable
             accessibilityRole="button"
             onPress={() => navigate("health_outreach_encounter")}
             style={({ pressed }) => [d.heroButton, pressed && { opacity: 0.8 }]}
           >
-            <Text style={d.heroButtonText}>Start an encounter</Text>
+            <Text style={d.heroButtonText}>{t("Start an encounter")}</Text>
             <ArrowRight size={16} color="#123E31" />
           </Pressable>
         </View>
         <View style={d.heroFoot}>
           <ShieldCheck size={13} color="#A8C7AF" />
           <Text style={d.heroFootText}>
-            Encrypted on device · Ready for offline work
+            {t("Encrypted on device · Ready for offline work")}
           </Text>
         </View>
       </View>
@@ -400,13 +416,13 @@ export function HomeOverview({
             <View style={[d.actionIcon, { backgroundColor: bg }]}>
               <Icon size={21} color={color} />
             </View>
-            <Text style={d.actionTitle}>{title}</Text>
-            <Text style={d.actionDetail}>{detail}</Text>
+            <Text style={d.actionTitle}>{t(title)}</Text>
+            <Text style={d.actionDetail}>{t(detail)}</Text>
           </Pressable>
         ))}
       </View>
       <View style={d.sectionHead}>
-        <Text style={d.sectionTitle}>Your work, at a glance</Text>
+        <Text style={d.sectionTitle}>{t("Your work, at a glance")}</Text>
         <View style={d.liveDot}>
           <View
             style={[
@@ -414,7 +430,9 @@ export function HomeOverview({
               { backgroundColor: online ? colors.green : "#AA7431" },
             ]}
           />
-          <Text style={d.smallText}>{online ? "Connected" : "On device"}</Text>
+          <Text style={d.smallText}>
+            {online ? t("Connected") : t("On device")}
+          </Text>
         </View>
       </View>
       <Metrics
@@ -434,13 +452,13 @@ export function HomeOverview({
         ]}
       />
       <View style={d.sectionHead}>
-        <Text style={d.sectionTitle}>In the field</Text>
+        <Text style={d.sectionTitle}>{t("In the field")}</Text>
         <Pressable
           accessibilityRole="button"
           onPress={() => navigate("projects")}
           style={d.textButton}
         >
-          <Text style={d.link}>All projects</Text>
+          <Text style={d.link}>{t("All projects")}</Text>
           <ArrowRight size={14} color={colors.green} />
         </Pressable>
       </View>
@@ -456,11 +474,13 @@ export function HomeOverview({
           ))
       ) : (
         <EmptyState
-          title="Your next chapter starts here"
-          body="Create a project or join your team's programme to start collecting in the field."
+          title={t("Your next chapter starts here")}
+          body={t(
+            "Create a project or join your team's programme to start collecting in the field.",
+          )}
           action={
             <Action
-              label="Create a project"
+              label={t("Create a project")}
               onPress={() => navigate("project_wizard")}
             />
           }
@@ -469,21 +489,21 @@ export function HomeOverview({
       <Card>
         <View style={d.sectionHead}>
           <View style={{ gap: 4 }}>
-            <Title>Field activity</Title>
-            <Body>Recent standard encounter uploads</Body>
+            <Title>{t("Field activity")}</Title>
+            <Body>{t("Recent standard encounter uploads")}</Body>
           </View>
           <View style={d.chartPill}>
-            <Text style={d.smallText}>6 MONTHS</Text>
+            <Text style={d.smallText}>{t("6 MONTHS")}</Text>
           </View>
         </View>
         <Bars values={values} labels={labels} />
         <View style={d.sectionHead}>
           <Text style={d.smallText}>
-            Received month · UTC · latest 100 uploads
+            {t("Received month · UTC · latest 100 uploads")}
           </Text>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Open insights"
+            accessibilityLabel={t("Open insights")}
             onPress={() => navigate("insights_analysis_builder")}
             style={d.openArrow}
           >

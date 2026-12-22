@@ -23,7 +23,7 @@ async function main() {
   );
   const version = require(path.join(prebuildRoot, "package.json")).version;
   // Expo's icon generators are SDK internals; review this adapter on SDK upgrade.
-  if (!version.startsWith("55."))
+  if (!version.startsWith("58."))
     throw new Error(
       `Review icon generation for Expo prebuild-config ${version}.`,
     );

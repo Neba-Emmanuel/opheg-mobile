@@ -15,7 +15,7 @@ function withIosPodMinimum(config) {
       (match) =>
         match +
         `    ${marker}
-    minimum_ios = Gem::Version.new(podfile_properties['ios.deploymentTarget'] || '15.1')
+    minimum_ios = Gem::Version.new(podfile_properties['ios.deploymentTarget'] || min_ios_version_supported)
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |build_config|
         current = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']

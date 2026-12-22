@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { FeatureCard, Eyebrow } from "../WorkspaceDesign";
 import React, { useState } from "react";
 import {
@@ -17,32 +18,39 @@ import { ModuleScreen, ProjectPicker, WorkspaceGate } from "./WorkspaceModule";
 import type { Navigate } from "../navigation";
 import { FormsScreen } from "../forms/FormsScreen";
 export function DataHubScreen({ navigate }: { navigate: Navigate }) {
+  const { t } = useI18n();
+
   const [tab, setTab] = useState("Datasets");
   return (
     <>
-      <Eyebrow>TURN FIELDWORK INTO KNOWLEDGE</Eyebrow>
+      <Eyebrow>{t("TURN FIELDWORK INTO KNOWLEDGE")}</Eyebrow>
       <FeatureCard
-        eyebrow="YOUR DATA, CONNECTED"
-        title="Capture with purpose."
-        description="Give every programme the right collection form. Keep each record connected to the work behind it."
+        eyebrow={t("YOUR DATA, CONNECTED")}
+        title={t("Capture with purpose.")}
+        description={t(
+          "Give every programme the right collection form. Keep each record connected to the work behind it.",
+        )}
         icon="▤"
       />
       <Heading
-        title="Your data workspace"
-        subtitle="Build versioned collection forms, collect offline and prepare dataset imports. Spreadsheet upload is not available yet."
+        title={t("Your data workspace")}
+        subtitle={t(
+          "Build versioned collection forms, collect offline and prepare dataset imports. Spreadsheet upload is not available yet.",
+        )}
       />
       <Chips
         items={["Datasets", "Import notes"]}
         value={tab}
         onChange={setTab}
+        getLabel={t}
       />
       <Row
-        title="Collection forms"
-        subtitle="Build, publish and collect with typed fields"
+        title={t("Collection forms")}
+        subtitle={t("Build, publish and collect with typed fields")}
         onPress={() => navigate("form_builder")}
       />
       <Action
-        label="Record import preparation notes"
+        label={t("Record import preparation notes")}
         secondary
         onPress={() => navigate("spreadsheet_import_wizard")}
       />
@@ -60,6 +68,8 @@ export function FormBuilderScreen() {
   return <FormsScreen />;
 }
 export function InsightsScreen() {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [group, setGroup] = useState("Community"),
@@ -78,13 +88,17 @@ export function InsightsScreen() {
   return (
     <>
       <Heading
-        title="Field insights"
-        subtitle="Your latest 100 server-confirmed standard encounters. Custom form collections are listed in Collection forms. These counts are not verified unique reach."
+        title={t("Field insights")}
+        subtitle={t(
+          "Your latest 100 server-confirmed standard encounters. Custom form collections are listed in Collection forms. These counts are not verified unique reach.",
+        )}
       />
       <FeatureCard
-        eyebrow="A CLOSER LOOK"
-        title={String(encounters.length) + " encounters.\nEach one matters."}
-        description="Explore the distribution of your recent, confirmed standard encounters."
+        eyebrow={t("A CLOSER LOOK")}
+        title={String(encounters.length) + t(" encounters.\nEach one matters.")}
+        description={t(
+          "Explore the distribution of your recent, confirmed standard encounters.",
+        )}
         icon="↗"
       />
       <ProjectPicker />
@@ -92,11 +106,13 @@ export function InsightsScreen() {
         items={["Current project", "All my encounters"]}
         value={scope}
         onChange={setScope}
+        getLabel={t}
       />
       <Chips
         items={["Community", "Activity"]}
         value={group}
         onChange={setGroup}
+        getLabel={t}
       />
       <Metrics
         items={[
@@ -108,7 +124,7 @@ export function InsightsScreen() {
         ]}
       />
       <Card>
-        <Title>Recent encounter distribution</Title>
+        <Title>{t("Recent encounter distribution")}</Title>
         {entries.length ? (
           <>
             <Bars
@@ -122,11 +138,11 @@ export function InsightsScreen() {
             ))}
           </>
         ) : (
-          <Body>No confirmed encounters in this scope yet.</Body>
+          <Body>{t("No confirmed encounters in this scope yet.")}</Body>
         )}
       </Card>
       <Action
-        label="Refresh insights"
+        label={t("Refresh insights")}
         secondary
         disabled={w.loading || !c.online}
         onPress={() => void w.refresh()}

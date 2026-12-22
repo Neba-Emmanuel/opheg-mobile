@@ -41,8 +41,7 @@
           "resizeMode": "contain"
         }
       ],
-      "./plugins/with-ios-pod-minimum.cjs",
-      "./plugins/with-android-ndk.cjs"
+      "./plugins/with-ios-pod-minimum.cjs"
     ],
     "extra": {
       "eas": {

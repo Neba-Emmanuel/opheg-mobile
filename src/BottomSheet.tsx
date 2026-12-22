@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import React from "react";
 import {
   KeyboardAvoidingView,
@@ -24,6 +25,8 @@ export function BottomSheet({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const { t } = useI18n();
+
   const insets = useSafeAreaInsets();
   const reducedMotion = useReducedMotion();
   return (
@@ -42,7 +45,7 @@ export function BottomSheet({
           style={StyleSheet.absoluteFill}
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel={`Close ${title.toLowerCase()}`}
+          accessibilityLabel={t("Close {v0}", { v0: title.toLowerCase() })}
         />
         <View
           accessibilityViewIsModal
@@ -59,7 +62,7 @@ export function BottomSheet({
             <Pressable
               onPress={onClose}
               accessibilityRole="button"
-              accessibilityLabel="Close sheet"
+              accessibilityLabel={t("Close sheet")}
               style={styles.close}
             >
               <X size={21} color={colors.ink} />

@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import { Icon } from "../Icon";
 import { FeatureCard, Eyebrow, d } from "../WorkspaceDesign";
 import React from "react";
@@ -29,6 +30,8 @@ export function ResearchScreen() {
   return <ModuleScreen kind="research" />;
 }
 export function MoreScreen({ navigate }: { navigate: Navigate }) {
+  const { t, intlLocale } = useI18n();
+
   const groups = [
     [
       "Clinical & District",
@@ -102,16 +105,20 @@ export function MoreScreen({ navigate }: { navigate: Navigate }) {
   ] as const;
   return (
     <>
-      <Eyebrow>THE BIGGER PICTURE</Eyebrow>
+      <Eyebrow>{t("THE BIGGER PICTURE")}</Eyebrow>
       <FeatureCard
-        eyebrow="ONE CONNECTED WORKSPACE"
-        title="Good work takes a team."
-        description="From community care to programme operations, keep the work that matters within reach."
+        eyebrow={t("ONE CONNECTED WORKSPACE")}
+        title={t("Good work takes a team.")}
+        description={t(
+          "From community care to programme operations, keep the work that matters within reach.",
+        )}
         icon="♧"
       />
       {groups.map(([heading, items]) => (
         <View key={heading} style={s.section}>
-          <Text style={s.caption}>{heading.toUpperCase()}</Text>
+          <Text style={s.caption}>
+            {t(heading).toLocaleUpperCase(intlLocale)}
+          </Text>
           <View style={d.actionGrid}>
             {items.map(([route, title, subtitle, icon], index) => (
               <Pressable
@@ -139,8 +146,8 @@ export function MoreScreen({ navigate }: { navigate: Navigate }) {
                     color={["#047857", "#637DA7", "#A67535"][index % 3]}
                   />
                 </View>
-                <Text style={d.actionTitle}>{title}</Text>
-                <Text style={d.actionDetail}>{subtitle}</Text>
+                <Text style={d.actionTitle}>{t(title)}</Text>
+                <Text style={d.actionDetail}>{t(subtitle)}</Text>
               </Pressable>
             ))}
           </View>

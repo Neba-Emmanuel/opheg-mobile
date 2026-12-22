@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import React, { useEffect, useRef } from "react";
 import {
   Animated,
@@ -19,6 +20,8 @@ export function SplashView({
   reducedMotion: boolean;
   onFinished: () => void;
 }) {
+  const { t } = useI18n();
+
   const entry = useRef(new Animated.Value(0)).current;
   const pulse = useRef(new Animated.Value(0)).current;
   const done = useRef(onFinished);
@@ -67,7 +70,7 @@ export function SplashView({
   return (
     <View
       style={styles.page}
-      accessibilityLabel="OPHEG Central is opening"
+      accessibilityLabel={t("OPHEG Central is opening")}
       accessibilityRole="progressbar"
     >
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -123,22 +126,23 @@ export function SplashView({
           source={require("../../assets/logo.png")}
           style={styles.mark}
           resizeMode="contain"
-          accessibilityLabel="Optimum Health Global"
+          accessibilityLabel={t("Optimum Health Global")}
         />
-        <Text style={styles.eyebrow}>OPTIMUM HEALTH GLOBAL</Text>
+        <Text style={styles.eyebrow}>{t("OPTIMUM HEALTH GLOBAL")}</Text>
         <Text style={styles.title}>
-          CENTRAL<Text style={{ color: "#42D5AF" }}>.</Text>
+          {t("CENTRAL")}
+          <Text style={{ color: "#42D5AF" }}>.</Text>
         </Text>
         <View style={styles.line} />
-        <Text style={styles.tagline}>For The Love of Humanity</Text>
+        <Text style={styles.tagline}>{t("For The Love of Humanity")}</Text>
         {/* <View style={styles.line} /> */}
         <Text style={[styles.tagline, { color: "#42D5AF", marginTop: 8 }]}>
-          We are OPHEGMITE.
+          {t("We are OPHEGMITE.")}
         </Text>
       </Animated.View>
       <View style={styles.footer}>
         <View style={styles.dot} />
-        <Text style={styles.footerText}>WITH YOU. IN THE FIELD.</Text>
+        <Text style={styles.footerText}>{t("WITH YOU. IN THE FIELD.")}</Text>
       </View>
     </View>
   );

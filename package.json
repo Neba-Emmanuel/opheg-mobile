@@ -4,10 +4,10 @@
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "node scripts/expo.cjs start --dev-client",
+    "start": "expo start --dev-client",
     "android": "expo run:android",
     "preandroid": "npm run icons:sync -- --platform android",
-    "ios": "node scripts/expo.cjs run:ios",
+    "ios": "expo run:ios",
     "preios": "npm run icons:sync -- --platform ios",
     "icons:sync": "node scripts/sync-icons.cjs",
     "build": "npm run build:all",
@@ -20,28 +20,34 @@
     "build:local:android": "npx --yes eas-cli@latest build --profile production --platform android --local",
     "build:local:ios": "npx --yes eas-cli@latest build --profile production --platform ios --local",
     "typecheck": "tsc --noEmit",
+    "test:build-config": "node --test tests/ios-export-compliance.test.cjs",
     "web": "expo start --web",
-    "bundle:mobile": "expo export --platform ios --platform android"
+    "bundle:mobile": "expo export --platform ios --platform android",
+    "test:i18n": "node --test tests/i18n.test.cjs"
   },
   "dependencies": {
-    "@react-native-community/netinfo": "11.4.1",
-    "expo": "~55.0.0",
-    "expo-asset": "~55.0.20",
-    "expo-crypto": "~55.0.0",
-    "expo-dev-client": "~55.0.0",
-    "expo-secure-store": "~55.0.0",
-    "expo-splash-screen": "~55.0.25",
-    "expo-sqlite": "~55.0.0",
+    "@react-native-community/netinfo": "12.0.1",
+    "expo": "58.1.1",
+    "expo-asset": "58.0.21",
+    "expo-crypto": "58.0.9",
+    "expo-dev-client": "58.0.22",
+    "expo-secure-store": "58.0.3",
+    "expo-splash-screen": "58.0.15",
+    "expo-sqlite": "58.0.18",
     "lucide-react-native": "^1.94.0",
-    "react": "19.2.0",
-    "react-dom": "^19.2.0",
-    "react-native": "0.83.2",
-    "react-native-safe-area-context": "~5.6.2",
-    "react-native-svg": "^15.15.3",
-    "react-native-web": "^0.21.4"
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "0.21.4"
   },
   "devDependencies": {
-    "@types/react": "~19.2.0",
-    "typescript": "~5.9.2"
+    "@types/react": "19.3.0",
+    "typescript": "6.0.3",
+    "@types/node": "24.19.2"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
   }
 }

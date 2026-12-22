@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import React, { useEffect, useRef } from "react";
 import {
   Animated,
@@ -90,6 +91,8 @@ export function SideMenu({
   signedIn: boolean;
   online: boolean;
 }) {
+  const { t } = useI18n();
+
   const reducedMotion = useReducedMotion();
   // Read the presenting screen's insets. iOS transparent modals can report zero
   // native safe-area padding inside their own presentation surface.
@@ -122,7 +125,7 @@ export function SideMenu({
       <View style={m.overlay}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Close navigation menu"
+          accessibilityLabel={t("Close navigation menu")}
           onPress={onClose}
           style={StyleSheet.absoluteFill}
         />
@@ -152,13 +155,13 @@ export function SideMenu({
             <View style={m.top}>
               <Image
                 source={require("../assets/logo-full.png")}
-                accessibilityLabel="Optimum Health Global"
+                accessibilityLabel={t("Optimum Health Global")}
                 resizeMode="contain"
                 style={{ width: 143, height: 60 }}
               />
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Close menu"
+                accessibilityLabel={t("Close menu")}
                 onPress={onClose}
                 style={m.close}
               >
@@ -170,11 +173,11 @@ export function SideMenu({
                 <ShieldCheck size={22} color={colors.green} />
               </View>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={m.identityTitle}>Your field companion</Text>
+                <Text style={m.identityTitle}>{t("Your field companion")}</Text>
                 <Text style={m.small}>
                   {signedIn
-                    ? "Your volunteer workspace"
-                    : "Sign in to get connected"}
+                    ? t("Your volunteer workspace")
+                    : t("Sign in to get connected")}
                 </Text>
               </View>
             </View>
@@ -188,7 +191,7 @@ export function SideMenu({
             >
               {groups.map((group) => (
                 <View key={group.title} style={{ gap: 5 }}>
-                  <Text style={m.section}>{group.title}</Text>
+                  <Text style={m.section}>{t(group.title)}</Text>
                   {group.items.map(({ route: next, label, icon: Glyph }) => (
                     <Pressable
                       key={next}
@@ -214,7 +217,7 @@ export function SideMenu({
                           },
                         ]}
                       >
-                        {label}
+                        {t(label)}
                       </Text>
                       {route === next && <View style={m.dot} />}
                     </Pressable>
@@ -233,7 +236,7 @@ export function SideMenu({
                     fontWeight: "600",
                   }}
                 >
-                  Explore all modules
+                  {t("Explore all modules")}
                 </Text>
                 <ArrowUpRight size={16} color={colors.green} />
               </Pressable>
@@ -247,8 +250,8 @@ export function SideMenu({
               />
               <Text style={m.small}>
                 {online
-                  ? "Network available"
-                  : "Offline · your saved work stays on device"}
+                  ? t("Network available")
+                  : t("Offline · your saved work stays on device")}
               </Text>
             </View>
           </View>

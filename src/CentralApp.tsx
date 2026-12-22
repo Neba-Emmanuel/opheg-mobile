@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import { WorkspaceStatusNotice } from "./screens/WorkspaceModule";
 import { ScreenScrollContext } from "./ScreenScrollContext";
 import { Menu } from "lucide-react-native";
@@ -81,11 +82,13 @@ export const screenRegistry: Record<
   staff_sign_in: SignInScreen,
 };
 function Shell() {
+  const { t, intlLocale } = useI18n();
+
   const c = useCentral(),
     p = useWorkspace();
   const [stack, setStack] = useState<Route[]>(["staff_sign_in"]);
   const [menuOpen, setMenuOpen] = useState(false);
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const reducedMotion = useReducedMotion();
   const entrance = useRef(new Animated.Value(1)).current;
   const route = stack[stack.length - 1];
@@ -145,7 +148,7 @@ function Shell() {
       <SafeAreaView style={styles.safe}>
         <View style={styles.loading}>
           <ActivityIndicator color={colors.primary} />
-          <Body>Opening your workspace…</Body>
+          <Body>{t("Opening your workspace…")}</Body>
         </View>
       </SafeAreaView>
     );
@@ -161,7 +164,7 @@ function Shell() {
             <View style={styles.header}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Open navigation menu"
+                accessibilityLabel={t("Open navigation menu")}
                 accessibilityState={{ expanded: menuOpen }}
                 onPress={() => setMenuOpen(true)}
                 style={styles.menuButton}
@@ -177,11 +180,11 @@ function Shell() {
                 />
               </View> */}
               <View style={{ flex: 1, gap: 3 }}>
-                <Text style={styles.brand}>OPHEG CENTRAL</Text>
+                <Text style={styles.brand}>{t("OPHEG CENTRAL")}</Text>
                 <Text numberOfLines={1} style={styles.headerTitle}>
                   {route === "project_detail"
-                    ? p.selected?.name || "Project"
-                    : routes[route]}
+                    ? p.selected?.name || t("Project")
+                    : t(routes[route])}
                 </Text>
               </View>
               <View
@@ -197,7 +200,7 @@ function Shell() {
                     fontWeight: "600",
                   }}
                 >
-                  {c.online ? "● Online" : "○ Offline"}
+                  {c.online ? t("● Online") : t("○ Offline")}
                 </Text>
               </View>
             </View>
@@ -205,7 +208,7 @@ function Shell() {
           {!isAuth && !c.session && (
             <View style={styles.preview}>
               <Action
-                label="Sign in to your workspace"
+                label={t("Sign in to your workspace")}
                 onPress={() => navigate("staff_sign_in")}
               />
             </View>
@@ -213,10 +216,10 @@ function Shell() {
           {!isAuth && c.session && !c.online && (
             <View style={styles.preview}>
               <Text style={styles.previewText}>
-                OFFLINE · Saved project snapshot{" "}
+                {t("OFFLINE · Saved project snapshot")}{" "}
                 {p.snapshot.generatedAt
-                  ? new Date(p.snapshot.generatedAt).toLocaleString()
-                  : "unavailable"}
+                  ? new Date(p.snapshot.generatedAt).toLocaleString(intlLocale)
+                  : t("unavailable")}
               </Text>
             </View>
           )}
@@ -224,11 +227,12 @@ function Shell() {
             <View style={styles.message}>
               <View style={{ flex: 1, gap: 8 }}>
                 <Text style={{ color: colors.ink, fontSize: 12 }}>
-                  A workspace save needs confirmation. Your saved encounter
-                  queue is separate.
+                  {t(
+                    "A workspace save needs confirmation. Your saved encounter queue is separate.",
+                  )}
                 </Text>
                 <Action
-                  label="Retry pending save"
+                  label={t("Retry pending save")}
                   disabled={p.saving || !c.online}
                   onPress={() =>
                     void c.action(async () => {
@@ -251,11 +255,11 @@ function Shell() {
                   lineHeight: 19,
                 }}
               >
-                {c.message}
+                {t(c.message)}
               </Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Dismiss status"
+                accessibilityLabel={t("Dismiss status")}
                 onPress={() => c.setMessage("")}
                 style={{ padding: 8 }}
               >
@@ -285,7 +289,7 @@ function Shell() {
               {stack.length > 1 && !isAuth && (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Go back"
+                  accessibilityLabel={t("Go back")}
                   onPress={back}
                   style={styles.backLink}
                 >
@@ -299,7 +303,7 @@ function Shell() {
                       fontWeight: "600",
                     }}
                   >
-                    Back
+                    {t("Back")}
                   </Text>
                 </Pressable>
               )}
@@ -324,7 +328,7 @@ function Shell() {
                 <Pressable
                   key={tab.route}
                   accessibilityRole="tab"
-                  accessibilityLabel={tab.label}
+                  accessibilityLabel={t(tab.label)}
                   accessibilityState={{ selected: tabRoute === tab.route }}
                   onPress={() => setStack([tab.route])}
                   style={styles.tab}
@@ -351,7 +355,7 @@ function Shell() {
                         tabRoute === tab.route ? colors.primary : colors.muted,
                     }}
                   >
-                    {tab.label}
+                    {t(tab.label)}
                   </Text>
                 </Pressable>
               ))}
@@ -375,9 +379,9 @@ function Shell() {
       >
         <View style={styles.overlay}>
           <View accessibilityViewIsModal style={styles.dialog}>
-            <Title>OPHEG Central</Title>
-            <Body>{p.notice}</Body>
-            <Action label="Got it" onPress={() => p.notify("")} />
+            <Title>{t("OPHEG Central")}</Title>
+            <Body>{t(p.notice)}</Body>
+            <Action label={t("Got it")} onPress={() => p.notify("")} />
           </View>
         </View>
       </Modal>

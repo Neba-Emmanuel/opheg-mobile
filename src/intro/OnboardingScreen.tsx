@@ -1,3 +1,5 @@
+import { useI18n } from "../i18n";
+import { LanguageButton } from "../i18n/LanguageControl";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
@@ -48,13 +50,15 @@ export function OnboardingScreen({
   completing: boolean;
   replaying: boolean;
 }) {
+  const { t } = useI18n();
+
   const [page, setPage] = useState(0),
     [animating, setAnimating] = useState(false);
   const opacity = useRef(new Animated.Value(0)).current,
     offset = useRef(new Animated.Value(18)).current;
   const transition = useRef<Animated.CompositeAnimation | null>(null),
     locked = useRef(false);
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { width, height } = useWindowDimensions();
   const compact = height < 680;
   const artSize = Math.min(
@@ -162,17 +166,27 @@ export function OnboardingScreen({
           <Image
             source={require("../../assets/logo-full.png")}
             resizeMode="contain"
-            style={[styles.logo, compact && { height: 44, width: 110 }]}
-            accessibilityLabel="Optimum Health Global"
+            style={[
+              styles.logo,
+              { maxWidth: "36%" },
+              compact && { height: 44, width: 110 },
+            ]}
+            accessibilityLabel={t("Optimum Health Global")}
           />
-          <Pressable
-            accessibilityRole="button"
-            onPress={onComplete}
-            disabled={completing}
-            style={({ pressed }) => [styles.skip, pressed && { opacity: 0.5 }]}
-          >
-            <Text style={styles.skipText}>Skip intro</Text>
-          </Pressable>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <LanguageButton />
+            <Pressable
+              accessibilityRole="button"
+              onPress={onComplete}
+              disabled={completing}
+              style={({ pressed }) => [
+                styles.skip,
+                pressed && { opacity: 0.5 },
+              ]}
+            >
+              <Text style={styles.skipText}>{t("Skip intro")}</Text>
+            </Pressable>
+          </View>
         </View>
         <ScrollView
           ref={scroll}
@@ -193,7 +207,7 @@ export function OnboardingScreen({
             <View style={[styles.copy, compact && { paddingTop: 8, gap: 12 }]}>
               <View style={styles.eyebrowRow}>
                 <View style={styles.tinyLine} />
-                <Text style={styles.eyebrow}>{content.tag}</Text>
+                <Text style={styles.eyebrow}>{t(content.tag)}</Text>
               </View>
               <Text
                 accessibilityRole="header"
@@ -205,7 +219,7 @@ export function OnboardingScreen({
                     : width < 360 && { fontSize: 30, lineHeight: 36 },
                 ]}
               >
-                {content.title}
+                {t(content.title)}
               </Text>
               <Text
                 style={[
@@ -213,7 +227,7 @@ export function OnboardingScreen({
                   compact && { fontSize: 14, lineHeight: 22 },
                 ]}
               >
-                {content.body}
+                {t(content.body)}
               </Text>
               <View style={styles.detail}>
                 <View style={styles.detailIcon}>
@@ -223,7 +237,7 @@ export function OnboardingScreen({
                     <ShieldCheck color="#047857" size={14} />
                   )}
                 </View>
-                <Text style={styles.detailText}>{content.detail}</Text>
+                <Text style={styles.detailText}>{t(content.detail)}</Text>
               </View>
             </View>
           </Animated.View>
@@ -235,7 +249,9 @@ export function OnboardingScreen({
                 <Pressable
                   key={index}
                   accessibilityRole="button"
-                  accessibilityLabel={`Go to introduction page ${index + 1}`}
+                  accessibilityLabel={t("Go to introduction page {v0}", {
+                    v0: index + 1,
+                  })}
                   accessibilityState={{
                     selected: page === index,
                     disabled: animating || completing,
@@ -273,10 +289,10 @@ export function OnboardingScreen({
           >
             <Text style={styles.ctaText}>
               {completing
-                ? "Opening your workspace…"
+                ? t("Opening your workspace…")
                 : page === pages.length - 1
-                  ? "Get started"
-                  : "Continue"}
+                  ? t("Get started")
+                  : t("Continue")}
             </Text>
             <ArrowRight color="white" size={20} />
           </Pressable>
@@ -289,13 +305,13 @@ export function OnboardingScreen({
                 style={styles.back}
               >
                 <ArrowLeft size={14} color="#526575" />
-                <Text style={styles.backText}>Back</Text>
+                <Text style={styles.backText}>{t("Back")}</Text>
               </Pressable>
             ) : (
               <View style={styles.back} />
             )}
             <Text style={styles.footerText}>
-              OPHEG CENTRAL · MADE FOR IMPACT
+              {t("OPHEG CENTRAL · MADE FOR IMPACT")}
             </Text>
           </View>
         </View>

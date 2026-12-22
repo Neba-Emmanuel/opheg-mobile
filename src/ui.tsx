@@ -1,3 +1,4 @@
+import { useI18n } from "./i18n";
 import { Icon } from "./Icon";
 import React, { useRef, useState } from "react";
 import { Search, X } from "lucide-react-native";
@@ -164,7 +165,9 @@ export function SearchBar({
   value: string;
   onChangeText: (value: string) => void;
 }) {
-  const input = useRef<TextInput>(null);
+  const { t } = useI18n();
+
+  const input = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState(false);
   return (
     <View
@@ -213,7 +216,7 @@ export function SearchBar({
       {!!value && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Clear ${label.toLowerCase()}`}
+          accessibilityLabel={t("Clear {v0}", { v0: label.toLowerCase() })}
           disabled={props.editable === false}
           onPress={() => {
             onChangeText("");
@@ -236,10 +239,12 @@ export function Chips({
   items,
   value,
   onChange,
+  getLabel = (item) => item,
 }: {
   items: readonly string[];
   value: string;
   onChange: (v: string) => void;
+  getLabel?: (value: string) => string;
 }) {
   return (
     <View style={s.wrap}>
@@ -258,7 +263,7 @@ export function Chips({
               fontWeight: "600",
             }}
           >
-            {item}
+            {getLabel(item)}
           </Text>
         </Pressable>
       ))}
@@ -314,6 +319,7 @@ export function Metrics({
 }: {
   items: { label: string; value: string; detail?: string }[];
 }) {
+  const { t } = useI18n();
   return (
     <View style={s.wrap}>
       {items.map((x, i) => (
@@ -344,12 +350,12 @@ export function Metrics({
             <Icon name="↗" size={16} color="#A8B8AF" />
           </View>
           <Text style={{ fontSize: 12, lineHeight: 17, color: colors.muted }}>
-            {x.label}
+            {t(x.label)}
           </Text>
           <Text style={s.number}>{x.value}</Text>
           {x.detail && (
             <Text style={{ fontSize: 12, color: colors.green }}>
-              {x.detail}
+              {t(x.detail)}
             </Text>
           )}
         </Card>

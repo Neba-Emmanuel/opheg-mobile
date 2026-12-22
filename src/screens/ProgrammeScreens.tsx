@@ -1,3 +1,4 @@
+import { useI18n } from "../i18n";
 import {
   HomeOverview,
   ProjectCard,
@@ -29,6 +30,7 @@ import { ProjectPicker, WorkspaceGate } from "./WorkspaceModule";
 import type { Navigate } from "../navigation";
 import type { Project } from "../workspace.types";
 export function HomeScreen({ navigate }: { navigate: Navigate }) {
+  const { intlLocale } = useI18n();
   const c = useCentral(),
     w = useWorkspace();
   const months = Array.from({ length: 6 }, (_, i) => {
@@ -36,7 +38,7 @@ export function HomeScreen({ navigate }: { navigate: Navigate }) {
     date.setUTCDate(1);
     date.setUTCMonth(date.getUTCMonth() - 5 + i);
     return {
-      label: date.toLocaleString(undefined, {
+      label: date.toLocaleString(intlLocale, {
         month: "short",
         timeZone: "UTC",
       }),
@@ -70,6 +72,8 @@ export function HomeScreen({ navigate }: { navigate: Navigate }) {
   );
 }
 export function ProjectsScreen({ navigate }: { navigate: Navigate }) {
+  const { t } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [query, setQuery] = useState(""),
@@ -84,11 +88,13 @@ export function ProjectsScreen({ navigate }: { navigate: Navigate }) {
   return (
     <>
       <Heading
-        title="Project registry"
-        subtitle="The programmes you’re part of. The impact you’re building."
+        title={t("Project registry")}
+        subtitle={t(
+          "The programmes you’re part of. The impact you’re building.",
+        )}
         action={
           <Action
-            label="＋ New"
+            label={t("＋ New")}
             small
             disabled={!c.session || !c.online || !!w.pending}
             onPress={() => navigate("project_wizard")}
@@ -100,13 +106,15 @@ export function ProjectsScreen({ navigate }: { navigate: Navigate }) {
       ) : (
         <>
           <FeatureCard
-            eyebrow="TOGETHER, IN THE FIELD"
-            title="Good work starts here."
-            description="Keep your team, field collections and programme records moving in the same direction."
+            eyebrow={t("TOGETHER, IN THE FIELD")}
+            title={t("Good work starts here.")}
+            description={t(
+              "Keep your team, field collections and programme records moving in the same direction.",
+            )}
             icon="↗"
           />
           <SearchBar
-            label="Search code, name or programme"
+            label={t("Search code, name or programme")}
             value={query}
             onChangeText={setQuery}
           />
@@ -114,6 +122,7 @@ export function ProjectsScreen({ navigate }: { navigate: Navigate }) {
             items={["All", "Active", "Planned", "In review", "Archived"]}
             value={status}
             onChange={setStatus}
+            getLabel={t}
           />
           {!projects.length && <WorkspaceGate />}
           {projects.map((project) => (
@@ -127,7 +136,7 @@ export function ProjectsScreen({ navigate }: { navigate: Navigate }) {
             />
           ))}
           <Action
-            label="Refresh projects"
+            label={t("Refresh projects")}
             secondary
             disabled={w.loading || !c.online}
             onPress={() => void w.refresh()}
@@ -138,6 +147,8 @@ export function ProjectsScreen({ navigate }: { navigate: Navigate }) {
   );
 }
 export function ProjectDetailScreen({ navigate }: { navigate: Navigate }) {
+  const { t, intlLocale } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [tab, setTab] = useState("Overview");
@@ -160,16 +171,20 @@ export function ProjectDetailScreen({ navigate }: { navigate: Navigate }) {
   return (
     <>
       <FeatureCard
-        eyebrow={`${project.code} · VERSION ${project.version}`}
+        eyebrow={t("{v0} · VERSION {v1}", {
+          v0: project.code,
+          v1: project.version,
+        })}
         title={project.name}
         description={`${project.programme} · ${project.geography}`}
         icon="▦"
       />
-      <Badge label={project.status} />
+      <Badge label={t(project.status)} />
       <Chips
         items={["Overview", "Data", "Activities", "MEAL", "Documents"]}
         value={tab}
         onChange={setTab}
+        getLabel={t}
       />
       {tab === "Overview" ? (
         <>
@@ -177,29 +192,41 @@ export function ProjectDetailScreen({ navigate }: { navigate: Navigate }) {
             items={[
               {
                 label: "Budget",
-                value: Number(project.budget).toLocaleString(),
+                value: Number(project.budget).toLocaleString(intlLocale),
                 detail: "XAF",
               },
               { label: "Target", value: String(project.target) },
             ]}
           />
           <Card>
-            <Title>Project summary</Title>
-            <Body>Programme: {project.programme}</Body>
-            <Body>Geography: {project.geography}</Body>
-            <Body>Your assignment: {project.role}</Body>
+            <Title>{t("Project summary")}</Title>
+            <Body>
+              {t("Programme:") + " "}
+              {project.programme}
+            </Body>
+            <Body>
+              {t("Geography:") + " "}
+              {project.geography}
+            </Body>
+            <Body>
+              {t("Your assignment:") + " "}
+              {t(project.role)}
+            </Body>
             {project.role === "manager" && (
               <>
-                <Text style={s.label}>Project status</Text>
+                <Text style={s.label}>{t("Project status")}</Text>
                 <Chips
                   items={["Planned", "Active", "In review", "Archived"]}
                   value={project.status}
                   onChange={(status) =>
                     void c.action(() => changeStatus(status))
                   }
+                  getLabel={t}
                 />
                 <Body>
-                  Status changes require a connection and the current version.
+                  {t(
+                    "Status changes require a connection and the current version.",
+                  )}
                 </Body>
               </>
             )}
@@ -208,39 +235,39 @@ export function ProjectDetailScreen({ navigate }: { navigate: Navigate }) {
       ) : tab === "Data" ? (
         <>
           <Row
-            title="Datasets & imports"
-            subtitle="Registers and source batches"
+            title={t("Datasets & imports")}
+            subtitle={t("Registers and source batches")}
             onPress={() => navigate("data_hub")}
           />
           <Row
-            title="Collection forms"
-            subtitle="Build, publish and collect offline"
+            title={t("Collection forms")}
+            subtitle={t("Build, publish and collect offline")}
             onPress={() => navigate("form_builder")}
           />
         </>
       ) : tab === "Activities" ? (
         <>
           <Row
-            title="Health & outreach"
+            title={t("Health & outreach")}
             onPress={() => navigate("health_outreach_encounter")}
           />
           <Row
-            title="Facility supervision"
+            title={t("Facility supervision")}
             onPress={() => navigate("kumba_district_supervision")}
           />
           <Row
-            title="Project team"
+            title={t("Project team")}
             onPress={() => navigate("people_partners")}
           />
         </>
       ) : tab === "MEAL" ? (
         <Row
-          title="Indicators and learning"
+          title={t("Indicators and learning")}
           onPress={() => navigate("meal_indicators")}
         />
       ) : (
         <Row
-          title="Project document register"
+          title={t("Project document register")}
           onPress={() => navigate("document_library")}
         />
       )}
@@ -248,6 +275,8 @@ export function ProjectDetailScreen({ navigate }: { navigate: Navigate }) {
   );
 }
 export function ProjectWizardScreen({ navigate }: { navigate: Navigate }) {
+  const { t, intlLocale } = useI18n();
+
   const c = useCentral(),
     w = useWorkspace();
   const [step, setStep] = useState("Details"),
@@ -289,8 +318,8 @@ export function ProjectWizardScreen({ navigate }: { navigate: Navigate }) {
   return (
     <>
       <Heading
-        title="Create a project"
-        subtitle="All active volunteers can create projects"
+        title={t("Create a project")}
+        subtitle={t("All active volunteers can create projects")}
       />
       {!c.session ? (
         <WorkspaceGate />
@@ -302,48 +331,49 @@ export function ProjectWizardScreen({ navigate }: { navigate: Navigate }) {
             onChange={(value) =>
               value === "Review" ? review() : setStep(value)
             }
+            getLabel={t}
           />
           {step === "Details" ? (
             <>
               <Card>
                 <Field
-                  label="Project code"
+                  label={t("Project code")}
                   value={code}
                   onChangeText={setCode}
                   maxLength={80}
                 />
                 <Field
-                  label="Project name"
+                  label={t("Project name")}
                   value={name}
                   onChangeText={setName}
                   maxLength={200}
                 />
                 <Field
-                  label="Programme"
+                  label={t("Programme")}
                   value={programme}
                   onChangeText={setProgramme}
                   maxLength={120}
                 />
                 <Field
-                  label="Geography / health area"
+                  label={t("Geography / health area")}
                   value={geography}
                   onChangeText={setGeography}
                   maxLength={200}
                 />
                 <Field
-                  label="Budget (XAF)"
+                  label={t("Budget (XAF)")}
                   value={budget}
                   onChangeText={setBudget}
                   keyboardType="decimal-pad"
                 />
                 <Field
-                  label="Participant target"
+                  label={t("Participant target")}
                   value={target}
                   onChangeText={setTarget}
                   keyboardType="number-pad"
                 />
               </Card>
-              <Action label="Review project" onPress={review} />
+              <Action label={t("Review project")} onPress={review} />
             </>
           ) : (
             <>
@@ -353,18 +383,24 @@ export function ProjectWizardScreen({ navigate }: { navigate: Navigate }) {
                   {code} · {programme}
                 </Body>
                 <Body>{geography}</Body>
-                <Title>{Number(budget).toLocaleString()} XAF</Title>
-                <Body>Target: {target}</Body>
-                <Badge label="Planned" />
+                <Title>
+                  {Number(budget).toLocaleString(intlLocale)} {" " + t("XAF")}
+                </Title>
+                <Body>
+                  {t("Target:") + " "}
+                  {target}
+                </Body>
+                <Badge label={t("Planned")} />
               </Card>
               <Action
-                label={w.saving ? "Creating…" : "Create project"}
+                label={w.saving ? t("Creating…") : t("Create project")}
                 disabled={!c.online || w.saving || !!w.pending}
                 onPress={() => void c.action(create)}
               />
               <Body>
-                After creation, use People & Partners to assign your project
-                team.
+                {t(
+                  "After creation, use People & Partners to assign your project team.",
+                )}
               </Body>
             </>
           )}
